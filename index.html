@@ -65,31 +65,27 @@ a{color:inherit}
 
 /* ── hero: the name, then three lines, the way a good index page opens ── */
 .hero{padding:clamp(52px,11vh,120px) var(--gut) 0}
-h1{font-weight:500;font-size:clamp(44px,7.2vw,94px);
+h1{font-weight:500;font-size:clamp(50px,10vw,132px);
   line-height:.94;letter-spacing:-.045em}
 h1 span{display:block;overflow:hidden}
 h1 span>i{display:block;font-style:normal;transform:translateY(108%);
   transition:transform 1s cubic-bezier(.16,1,.3,1)}
 .go h1 span>i{transform:none}
-.intro{margin-top:clamp(14px,2vh,22px);display:grid;gap:12px;max-width:62ch;
+.intro{margin-top:clamp(26px,4vh,46px);display:grid;gap:13px;max-width:62ch;
   opacity:0;transition:opacity .8s ease .45s}
 .go .intro{opacity:1}
 .intro p{font-size:clamp(16px,1.3vw,18.5px);line-height:1.58;color:var(--mid)}
 .intro p b{color:var(--ink);font-weight:500}
-.intro p.pov{color:var(--ink);font-size:clamp(23px,2.9vw,38px);line-height:1.2;
-  letter-spacing:-.035em;font-weight:500;max-width:17ch}
-.intro p.sub{max-width:44ch}
+.intro p.pov{color:var(--ink);font-size:clamp(18px,1.6vw,22px);line-height:1.46;letter-spacing:-.015em}
 .intro .these{font-family:var(--mono);font-size:13px;line-height:1.75;color:var(--mid)}
 .intro .these b{color:var(--grn);font-weight:500}
 .open{display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-size:13.5px;color:var(--mid)}
 .open i{width:7px;height:7px;border-radius:50%;background:var(--grn-l);
   box-shadow:0 0 0 4px color-mix(in srgb,var(--grn-l) 20%,transparent)}
-.field{margin-top:var(--s4);margin-bottom:var(--s4);width:100vw;margin-left:calc(50% - 50vw);position:relative}
-.field canvas{display:block;width:100%;height:clamp(228px,33vh,344px);cursor:crosshair;outline:none}
+.field{margin-top:var(--s6);margin-bottom:var(--s4);width:100vw;margin-left:calc(50% - 50vw);position:relative}
+.field canvas{display:block;width:100%;height:clamp(230px,34vh,360px);cursor:crosshair;outline:none}
 .field canvas:focus-visible{outline:2px solid var(--grn);outline-offset:-3px}
 
-.field::after{content:"";position:absolute;inset:0 0 auto;height:16%;z-index:3;pointer-events:none;
-  background:linear-gradient(180deg,var(--bg),transparent)}
 .fcap{position:absolute;right:var(--gut);bottom:9px;z-index:4;font-family:var(--mono);font-size:9.5px;
   letter-spacing:.09em;text-transform:uppercase;color:#2B3327;background:rgba(255,255,255,.76);
   border-radius:99px;padding:4px 10px;pointer-events:none}
@@ -259,8 +255,7 @@ canvas.bugs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 <header class="hero wrap" id="top">
   <h1><span><i>Jeshmi</i></span></h1>
   <div class="intro">
-    <p class="pov">I design the decision, not the dashboard.</p>
-    <p class="sub">B2B SaaS and AI products, where somebody has to make a call with messy data.</p>
+    <p class="pov">I design the decision, not the dashboard — B2B SaaS and AI products where somebody has to make a call with messy data.</p>
   </div>
   <span class="open"><i></i>Open to product design roles — can join immediately</span>
 </header>
