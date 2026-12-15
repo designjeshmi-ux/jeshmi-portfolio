@@ -89,19 +89,22 @@
   document.querySelectorAll('[data-flow]').forEach((f) => {
     const tabs = [...f.querySelectorAll('.steps button')], panes = [...f.querySelectorAll('.pane')];
     const prev = f.querySelector('[data-prev]'), next = f.querySelector('[data-next]');
-    let i = 0;
+    let i = 0, ready = false;
     const go = (k) => {
       i = clamp(k, 0, tabs.length - 1);
       tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
       panes.forEach((p, j) => p.classList.toggle('on', j === i));
       if (prev) prev.disabled = i === 0; if (next) next.disabled = i === tabs.length - 1;
-      tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+      // only follow the tab once a person has actually chosen one: on the initial
+      // call this dragged the whole page down to wherever the stepper happened to sit
+      if (ready) tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
       fit();
     };
     tabs.forEach((t, j) => { t.addEventListener('click', () => go(j)); t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { go(i + 1); tabs[i].focus(); } if (e.key === 'ArrowLeft') { go(i - 1); tabs[i].focus(); } }); });
     prev && prev.addEventListener('click', () => go(i - 1));
     next && next.addEventListener('click', () => go(i + 1));
     go(0);
+    ready = true;
   });
 
   // before / after slider
