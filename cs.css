@@ -155,10 +155,10 @@ section.sec { padding: clamp(84px, 13vh, 150px) 0 0; }
 .steps button i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgba(43, 37, 48, .07); font-size: 12px; }
 .steps button[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 .steps button[aria-selected="true"] i { background: var(--magenta); color: #fff; }
-.flow { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 28px; }
-.flow .side { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px 48px; align-items: start; }
-.flow .side > .lab, .flow .side > h3, .flow .side > p { grid-column: 1; }
-.flow .side .notes { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+.flow { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px 48px; margin-top: 28px; align-items: start; }
+.flow > .side { grid-column: 1; }
+.flow > .scr { grid-column: 1 / -1; margin-top: 22px; }
+.flow > .notes { grid-column: 2; grid-row: 1; margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
 .flow .side h3 { font-size: 26px; font-weight: 500; letter-spacing: -.03em; line-height: 1.15; margin-top: 4px; }
 .flow .side p { margin-top: 10px; color: var(--muted); font-size: 16px; }
 .pane { display: none; }
@@ -250,9 +250,9 @@ table.cmp { width: 100%; border-collapse: collapse; min-width: 760px; font-size:
   .tldr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tldr > div:nth-child(3) { border-left: 0; }
   .tldr > div:nth-child(n+3) { border-top: 1px solid var(--line); }
-  .sh, .dec, .flow, .iter, .flow .side { grid-template-columns: 1fr; }
-  .dec .hmw, .dec h3, .dec > div:first-child > p:not(.hmw):not(.to), .dec .to, .flow .side .notes { grid-column: 1; grid-row: auto; }
-  .flow .side .notes { grid-template-columns: 1fr; }
+  .sh, .dec, .flow, .iter { grid-template-columns: 1fr; }
+  .dec .hmw, .dec h3, .dec > div:first-child > p:not(.hmw):not(.to), .dec .to, .flow > .notes, .flow > .scr { grid-column: 1; grid-row: auto; }
+  .flow > .notes { grid-template-columns: 1fr; }
   .g3, .g4, .refl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .impact .row { grid-template-columns: 1fr; gap: 28px; }
   .impact .row > div, .impact .row > div + div { padding: 0; border: 0; }
@@ -313,3 +313,31 @@ table.cmp { width: 100%; border-collapse: collapse; min-width: 760px; font-size:
 @media (max-width: 560px) { .story .cells { grid-template-columns: 1fr; } .story .cells > div + div { border-left: 0; border-top: 1px solid var(--line); } .loop div { grid-template-columns: 1fr; gap: 4px; } .loop div span:nth-child(2) { display: none; } }
 .dec > div:first-child > p.solves:not(.hmw):not(.to) { grid-column: 1; grid-row: 3; align-self: start; margin: 0; }
 
+
+/* Phones: the step flow reads top to bottom instead of hiding five of six
+   steps behind a tab strip that only scrolls sideways. */
+@media (max-width: 700px) {
+  .steps, .flow-nav { display: none; }
+  .pane { display: block; }
+  .pane.on { animation: none; }
+  .pane + .pane { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); }
+  .flow { gap: 0; margin-top: 18px; }
+  .flow > .side { order: 1; }
+  .flow > .scr { order: 2; margin-top: 14px; }
+  .flow > .notes { order: 3; margin-top: 16px; }
+  /* compact, contained screens instead of full-bleed */
+  .sw .dk { margin-inline: 0; width: auto; }
+  .sw .dk .bw, .sw .dk .bw-bar { border-radius: 12px 12px 0 0; }
+  .flow .side h3 { font-size: 21px; line-height: 1.26; }
+  .flow .side p { font-size: 15px; margin-top: 7px; }
+  .note { padding: 7px 0; gap: 10px; grid-template-columns: 22px minmax(0, 1fr); }
+  .note .k { width: 22px; height: 22px; font-size: 11px; font-weight: 600; }
+  .note b { font-size: 14.5px; }
+  .note span { font-size: 13.5px; }
+  /* the small cards were running ~190px tall each for two lines of text */
+  .g3, .g4 { gap: 10px; }
+  .card { padding: 15px 16px; border-radius: 14px; }
+  .card h3 { font-size: 16.5px; line-height: 1.3; }
+  .card p { margin-top: 5px; font-size: 14px; line-height: 1.45; }
+  .card .lab { margin-bottom: 7px; font-size: 11px; }
+}
