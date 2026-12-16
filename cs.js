@@ -126,3 +126,48 @@ document.querySelectorAll('[data-aff]').forEach((a) => {
     out.textContent = t === 'all' ? out.dataset.all : moves[+t];
   }));
 });
+
+/* Chapter rail + reading progress. Built from the section numbers already in
+   the page, so every case study gets one without extra markup. */
+(() => {
+  const secs = [...document.querySelectorAll('section')].filter((s) => s.querySelector('.num'));
+  if (secs.length < 4) return;
+  const head = document.querySelector('.top');
+  if (head && !head.querySelector('.prog')) {
+    const bar = document.createElement('i');
+    bar.className = 'prog';
+    head.appendChild(bar);
+    const onScroll = () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.width = (h > 0 ? Math.min(1, scrollY / h) * 100 : 0) + '%';
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    onScroll();
+  }
+  const rail = document.createElement('nav');
+  rail.className = 'rail';
+  rail.setAttribute('aria-label', 'Sections');
+  secs.forEach((s, i) => {
+    if (!s.id) s.id = 'ch' + (i + 1);
+    const raw = s.querySelector('.num').textContent.trim();
+    const label = raw.replace(/^[\d\s]*[·.\-—]\s*/, '') || raw;
+    const a = document.createElement('a');
+    a.href = '#' + s.id;
+    a.innerHTML = '<i aria-hidden="true"></i><b></b>';
+    a.querySelector('b').textContent = label;
+    a.setAttribute('aria-label', raw);
+    rail.appendChild(a);
+  });
+  document.body.appendChild(rail);
+  const links = [...rail.querySelectorAll('a')];
+  const mark = (k) => links.forEach((a, j) => a.setAttribute('aria-current', j === k));
+  const seen = new Map();
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => seen.set(e.target, e.intersectionRatio));
+    let best = -1, top = 0;
+    secs.forEach((s, j) => { const r = seen.get(s) || 0; if (r > top) { top = r; best = j; } });
+    if (best >= 0) mark(best);
+  }, { threshold: [0, .12, .35, .6, 1] });
+  secs.forEach((s) => io.observe(s));
+})();

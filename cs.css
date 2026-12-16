@@ -341,3 +341,22 @@ table.cmp { width: 100%; border-collapse: collapse; min-width: 760px; font-size:
   .card p { margin-top: 5px; font-size: 14px; line-height: 1.45; }
   .card .lab { margin-bottom: 7px; font-size: 11px; }
 }
+
+/* ---- Chapter rail: makes a long case study feel navigable instead of endless ---- */
+.top { position: sticky; }
+.prog { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--magenta); transition: width .12s linear; }
+.rail { position: fixed; left: max(14px, calc(50vw - 700px)); top: 50%; transform: translateY(-50%); z-index: 30;
+  display: none; grid-auto-flow: row; gap: 2px; padding: 10px 8px; border-radius: 16px;
+  background: color-mix(in srgb, var(--bg) 78%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.rail a { display: grid; grid-template-columns: 22px auto; align-items: center; gap: 9px; padding: 3px 6px 3px 0;
+  border-radius: 9px; text-decoration: none; color: var(--muted); font: 500 12px/1 var(--ui); white-space: nowrap; }
+.rail a i { justify-self: end; width: 16px; height: 2px; border-radius: 2px; background: currentColor; opacity: .34; transition: width .28s var(--ease), opacity .28s; }
+.rail a b { font-weight: 500; max-width: 0; overflow: hidden; opacity: 0; transition: max-width .32s var(--ease), opacity .24s; }
+.rail a:hover { color: var(--ink); }
+.rail a:hover i, .rail a:focus-visible i { opacity: .7; }
+.rail a[aria-current="true"] { color: var(--ink); }
+.rail a[aria-current="true"] i { width: 22px; opacity: 1; background: var(--magenta); }
+.rail:hover a b, .rail:focus-within a b { max-width: 190px; opacity: 1; }
+.rail a[aria-current="true"] b { opacity: 1; max-width: 190px; }
+@media (min-width: 1180px) { .rail { display: grid; } }
+@media (prefers-reduced-motion: reduce) { .rail a i, .rail a b, .prog { transition: none; } }
