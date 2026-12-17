@@ -358,5 +358,16 @@ table.cmp { width: 100%; border-collapse: collapse; min-width: 760px; font-size:
 .rail a[aria-current="true"] i { width: 22px; opacity: 1; background: var(--magenta); }
 .rail:hover a b, .rail:focus-within a b { max-width: 190px; opacity: 1; }
 .rail a[aria-current="true"] b { opacity: 1; max-width: 190px; }
-@media (min-width: 1180px) { .rail { display: grid; } }
+@media (min-width: 1440px) { .rail { display: grid; } }
 @media (prefers-reduced-motion: reduce) { .rail a i, .rail a b, .prog { transition: none; } }
+
+/* ---- Acts: five chapters instead of fourteen equal sections ---- */
+.num.act { font-size: 13px; color: var(--ink); letter-spacing: .14em; margin-bottom: 10px; }
+.num.act::after { width: 56px; opacity: .9; background: var(--magenta); height: 2px; }
+.kick { font-size: clamp(15px, 1.5vw, 17px); font-weight: 500; color: var(--muted); letter-spacing: -.01em;
+  text-transform: none; margin-bottom: 14px; }
+.num.sub { color: var(--muted); font-size: 11.5px; letter-spacing: .14em; opacity: .9; }
+.num.sub::after { width: 22px; opacity: .3; }
+.sh:has(.num.act) { position: relative; padding-top: clamp(26px, 4vh, 44px); }
+.sh:has(.num.act)::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--line); }
+@media (max-width: 900px) { .kick { margin-bottom: 10px; } }

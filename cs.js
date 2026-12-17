@@ -130,7 +130,9 @@ document.querySelectorAll('[data-aff]').forEach((a) => {
 /* Chapter rail + reading progress. Built from the section numbers already in
    the page, so every case study gets one without extra markup. */
 (() => {
-  const secs = [...document.querySelectorAll('section')].filter((s) => s.querySelector('.num'));
+  // list the acts when a page has them, otherwise every numbered section
+  const pick = document.querySelector('.num.act') ? '.num.act' : '.num';
+  const secs = [...document.querySelectorAll('section')].filter((s) => s.querySelector(pick));
   if (secs.length < 4) return;
   const head = document.querySelector('.top');
   if (head && !head.querySelector('.prog')) {
@@ -150,7 +152,7 @@ document.querySelectorAll('[data-aff]').forEach((a) => {
   rail.setAttribute('aria-label', 'Sections');
   secs.forEach((s, i) => {
     if (!s.id) s.id = 'ch' + (i + 1);
-    const raw = s.querySelector('.num').textContent.trim();
+    const raw = s.querySelector(pick).textContent.trim();
     const label = raw.replace(/^[\d\s]*[·.\-—]\s*/, '') || raw;
     const a = document.createElement('a');
     a.href = '#' + s.id;
