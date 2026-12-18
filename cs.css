@@ -361,7 +361,10 @@ table.cmp { width: 100%; border-collapse: collapse; min-width: 760px; font-size:
 .rail a[aria-current="true"] { color: var(--ink); }
 .rail a[aria-current="true"] i { width: 22px; opacity: 1; background: var(--magenta); }
 .rail:hover a b, .rail:focus-within a b { max-width: 190px; opacity: 1; }
-.rail a[aria-current="true"] b { opacity: 1; max-width: 190px; }
+/* the current item keeps only its magenta dash; labels appear on hover, so the
+   rail stays ~30px wide and never sits on top of the content column */
+.rail a[aria-current="true"] b { opacity: 0; max-width: 0; }
+.rail:hover a[aria-current="true"] b, .rail:focus-within a[aria-current="true"] b { opacity: 1; max-width: 190px; }
 @media (min-width: 1440px) { .rail { display: grid; } }
 @media (prefers-reduced-motion: reduce) { .rail a i, .rail a b, .prog { transition: none; } }
 
@@ -392,3 +395,29 @@ table.cmp { width: 100%; border-collapse: collapse; min-width: 760px; font-size:
 .short .rp-cta{margin-top:20px}
 @media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}}
 @media(max-width:520px){.facts{grid-template-columns:1fr}.tags span{font-size:11.5px;padding:6px 11px}}
+
+/* ---- Act bands: chapters you can feel while scrolling ---- */
+.actband { position: relative; margin: clamp(56px, 9vh, 118px) 0 clamp(30px, 4vh, 54px);
+  padding: clamp(40px, 6vh, 74px) 0; background: var(--band, #F4F3F0); }
+.actband::before, .actband::after { content: ''; position: absolute; top: 0; bottom: 0; width: 50vw; background: inherit; }
+.actband::before { right: 100%; } .actband::after { left: 100%; }
+.actband .num.act { margin-bottom: 20px; }
+.bandrow { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: center; }
+.bignum { font-size: clamp(56px, 9vw, 128px); font-weight: 500; line-height: .82; letter-spacing: -.05em;
+  color: transparent; -webkit-text-stroke: 1.5px var(--line-strong, rgba(0,0,0,.26)); }
+.actband h2 { font-size: clamp(27px, 3.4vw, 44px); font-weight: 500; line-height: 1.1; letter-spacing: -.035em; }
+.actband .bandrow p { margin-top: 12px; max-width: 34em; font-size: clamp(16px, 1.5vw, 18.5px);
+  line-height: 1.5; color: var(--muted); }
+/* the problem is the low point of the story, so it reads dark */
+.actband.a2 { --band: #0C1629; color: #fff; }
+.actband.a2 .num.act, .actband.a2 .bandrow p { color: rgba(255,255,255,.66); }
+.actband.a2 .num.act::after { background: var(--magenta); }
+.actband.a2 .bignum { -webkit-text-stroke-color: rgba(255,255,255,.4); }
+.actband.a4 { --band: #EFF1F7; }
+.actband.a6 { --band: #F1F0EC; }
+.actband + .sec { padding-top: 0; }
+.actband + .sec .sh::before { display: none; }
+@media (max-width: 680px) {
+  .bandrow { grid-template-columns: 1fr; gap: 10px; }
+  .bignum { font-size: 46px; }
+}
