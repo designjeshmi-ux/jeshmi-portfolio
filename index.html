@@ -102,6 +102,12 @@ section{padding:var(--s8) 0 0}
 .rv.in{opacity:1;transform:none}
 
 /* ── work: tags, title, one outcome with the number in bold ── */
+a.wk.wk-nda{background:var(--paper,#FAFAF8);border:1px solid var(--hair);border-radius:20px;padding:var(--s6) clamp(20px,3vw,36px);margin-top:var(--s6)}
+.nda-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:var(--s4);max-width:720px}
+.nda-facts dt{font:500 11px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+.nda-facts dd{margin:8px 0 0;font-size:15px;color:var(--ink)}
+.nda-facts dd b{font-size:22px;font-weight:600;letter-spacing:-.02em}
+@media(max-width:560px){.nda-facts{grid-template-columns:1fr}}
 .wk{display:block;text-decoration:none;padding:var(--s6) 0;border-bottom:1px solid var(--hair)}
 .tags{display:flex;flex-wrap:wrap;gap:6px 9px;font-family:var(--mono);font-size:11px;
   letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
@@ -299,6 +305,14 @@ canvas.bugs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
       <img src="img/cover-mk-1600.webp" alt="Pulse diagnostics workspace" loading="lazy" width="1600" height="1100">
     </span>
     <span class="more">Read the case study →</span>
+  </a>
+
+  <a class="wk wk-nda rv" href="mailto:design.jeshmi@gmail.com?subject=Innovatum%20walkthrough">
+    <span class="tags"><span>Shipped with a team</span><span>· EdTech</span><span>· Innovatum, under NDA</span></span>
+    <h3>Helping people finish what they came to do</h3>
+    <p class="out">Users of an edtech product were dropping off before finishing key tasks. Research showed it was a wayfinding problem, not missing content. I restructured the information architecture and navigation around task priority, working with a product manager and two engineers from discovery to release.</p>
+    <dl class="nda-facts"><div><dt>Result</dt><dd><b>+27%</b> task completion</dd></div><div><dt>Team</dt><dd>PM, 2 engineers, me</dd></div><div><dt>My part</dt><dd>Research, IA, navigation, testing</dd></div></dl>
+    <span class="more">Under NDA, so no screens here. Ask me for a walkthrough →</span>
   </a>
 </section>
 
