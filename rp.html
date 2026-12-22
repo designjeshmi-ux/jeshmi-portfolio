@@ -103,6 +103,24 @@
 .k .cta-end{margin-top:clamp(80px,10vw,120px)}
 @media(max-width:900px){.k-meta,.k-sum,.k-impact{grid-template-columns:repeat(2,minmax(0,1fr))}.k-refl,.k-pair.three{grid-template-columns:1fr}}
 @media(max-width:600px){.k-sum,.k-pair{grid-template-columns:1fr}.k-stats{gap:8px}.k-stats div{padding:14px}.k-stats b{font-size:26px}.k-meta{grid-template-columns:1fr 1fr}.k-step .c,.k-items li{grid-template-columns:32px minmax(0,1fr)}}
+.k-jour{margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.k-jour li{list-style:none;background:var(--k-soft);border-radius:14px;padding:16px;display:grid;gap:6px;align-content:start}
+.k-jour li.hot{background:#FFF1EE}.k-jour .jt{font:500 22px/1.1 var(--sans);letter-spacing:-.03em;color:var(--k-ink)}
+.k-jour b{font-size:15px}.k-jour .jd{font-size:13.5px;color:var(--k-muted);line-height:1.4}
+.k-jour .jb{font-size:13px;color:#A12A24;line-height:1.4;padding-top:8px;border-top:1px solid rgba(0,0,0,.07)}.k-jour .jo{font-size:13px;color:var(--k-blue);line-height:1.4}
+.k-tw{margin-top:16px;overflow-x:auto}.k-cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.k-cmp th{font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--k-muted);text-align:left;padding:10px 8px;border-bottom:1px solid var(--k-line)}
+.k-cmp td{padding:12px 8px;border-bottom:1px solid var(--k-line);color:var(--k-muted)}.k-cmp td:first-child{color:var(--k-ink);font-weight:500}
+.k-cmp tr.me td{background:#EEF2FF;color:var(--k-ink)}.k-cmp tr.me td:first-child{color:var(--k-blue)}
+.k-cmp .d{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--k-ink)}.k-cmp .d.f{background:var(--k-ink)}.k-cmp .d.h{background:linear-gradient(90deg,var(--k-ink) 50%,transparent 50%)}.k-cmp .d.n{opacity:.35}
+.k-folds{margin-top:16px;border-top:1px solid var(--k-line)}
+.k-fold{border-bottom:1px solid var(--k-line)}.k-fold summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
+.k-fold summary::-webkit-details-marker{display:none}.k-fold summary span{display:grid;gap:2px}.k-fold summary b{font-size:17px}.k-fold summary em{font-style:normal;font-size:14px;color:var(--k-muted)}
+.k-fold summary i{font-style:normal;font-size:22px;color:var(--k-muted);transition:transform .2s}.k-fold[open] summary i{transform:rotate(45deg)}
+.k-fin{padding:0 0 22px}.k-kv{padding:0;margin:0;display:grid;gap:10px}.k-kv li{list-style:none;display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;font-size:15px;color:var(--k-muted)}.k-kv b{font-size:14px}
+.k-sw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.k-sw span{display:grid;gap:2px;font-size:13.5px;color:var(--k-ink);padding-left:26px;position:relative;min-width:120px}.k-sw span::before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:5px;background:var(--c)}.k-sw em{font-style:normal;color:var(--k-muted);font-size:12.5px}
+@media(max-width:900px){.k-jour{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(200px,62vw);overflow-x:auto;scroll-snap-type:x mandatory}.k-jour li{scroll-snap-align:start}}
+@media(max-width:600px){.k-kv li{grid-template-columns:1fr;gap:2px}}
 </style>
 </head>
 <body><header class="top"><div class="wrap"><a href="./#work" aria-label="Back to Jeshmi's portfolio">← Jeshmi</a><span class="crumb">Case file 01 · <b>RetailPilot</b></span><a href="trip.html">Next: Trip Confidence →</a></div><i class="progress" aria-hidden="true"></i></header>
@@ -142,7 +160,11 @@
     <li><span>P2</span><div><h3>The reasoning got lost</h3><p>The thinking lived in a sheet. The owner only saw a PO and a number.</p></div></li>
     <li><span>P3</span><div><h3>Nothing came back</h3><p>Nobody checked if the quantity was right, so the same mistake returned next season.</p></div></li>
   </ul>
-</div></section>
+
+  <h3 class="rv" style="margin-top:48px">One SKU, one morning, as I watched it</h3>
+</div>
+<div class="w"><ol class="k-jour rv"><li class=""><span class="jt">2 min</span><b>Alert</b><span class="jd">Tool flags “low stock”</span><span class="jb">✕ No reason to act</span><span class="jo">→ Rank by ₹ at stake</span></li><li class="hot"><span class="jt">9 min</span><b>Verify</b><span class="jd">Pulls 30 days into a sheet</span><span class="jb">✕ A spike reads as a trend</span><span class="jo">→ Evidence on the card</span></li><li class="hot"><span class="jt">11 min</span><b>Work out the number</b><span class="jd">Calls supplier, checks WhatsApp</span><span class="jb">✕ Reasoning lives in a sheet</span><span class="jo">→ State confidence and basis</span></li><li class=""><span class="jt">8 min</span><b>Place the order</b><span class="jd">Re-keys it into the ERP</span><span class="jb">✕ Owner asks “why this many?”</span><span class="jo">→ One approval, pre-filled</span></li><li class=""><span class="jt">—</span><b>After it lands</b><span class="jd">Nothing</span><span class="jb">✕ Same mistake returns</span><span class="jo">→ Grade every order at 14 days</span></li></ol><p class="k-note rv" style="margin-top:12px">Times from shadowing three stores. The alert was never the problem; the 28 minutes after it were.</p></div>
+</section>
 
 <section id="research"><div class="c">
   <p class="eye rv"><b>02</b> Research</p>
@@ -156,6 +178,9 @@
     <li><span>03</span><div><h3>Waiting felt free</h3><p>No tool showed what a week of doing nothing would cost.</p></div></li>
     <li><span>04</span><div><h3>Trust needs a trail</h3><p>Managers accepted an estimate only if they could see where it came from.</p></div></li>
   </ul>
+<h3 class="rv" style="margin-top:48px">Where existing tools stop</h3>
+  <div class="k-tw rv"><table class="k-cmp"><thead><tr><th>Tool</th><th>Detect</th><th>Size cost</th><th>Recommend</th><th>Commit</th><th>Learn</th><th>Gap</th></tr></thead><tbody><tr><td>Zoho Inventory</td><td><i class="d f" title="Covered"></i></td><td><i class="d n" title="Not covered"></i></td><td><i class="d n" title="Not covered"></i></td><td><i class="d h" title="Partly"></i></td><td><i class="d n" title="Not covered"></i></td><td>Stops at the alert</td></tr><tr><td>Unicommerce</td><td><i class="d f" title="Covered"></i></td><td><i class="d n" title="Not covered"></i></td><td><i class="d n" title="Not covered"></i></td><td><i class="d f" title="Covered"></i></td><td><i class="d n" title="Not covered"></i></td><td>Processes orders, doesn’t judge them</td></tr><tr><td>Increff</td><td><i class="d f" title="Covered"></i></td><td><i class="d h" title="Partly"></i></td><td><i class="d f" title="Covered"></i></td><td><i class="d n" title="Not covered"></i></td><td><i class="d n" title="Not covered"></i></td><td>Needs a planning team</td></tr><tr><td>Tally + a sheet</td><td><i class="d h" title="Partly"></i></td><td><i class="d h" title="Partly"></i></td><td><i class="d n" title="Not covered"></i></td><td><i class="d h" title="Partly"></i></td><td><i class="d n" title="Not covered"></i></td><td>Only looks backward</td></tr><tr class=me><td>RetailPilot</td><td><i class="d f" title="Covered"></i></td><td><i class="d f" title="Covered"></i></td><td><i class="d f" title="Covered"></i></td><td><i class="d f" title="Covered"></i></td><td><i class="d f" title="Covered"></i></td><td>Grades every order</td></tr></tbody></table></div>
+  <p class="k-note rv" style="margin-top:10px">● covered · ◐ partly · ○ not covered. My reading, from the audit.</p>
   <div class="k-hmw rv"><span>How might we</span><p>turn a stock alert into a reorder a manager can defend to the owner in one screen?</p></div>
 </div></section>
 
@@ -209,9 +234,7 @@
   <figure class="rv" style="--d:1"><img src="img/cs/rp3-state-loading.webp?v=1221" alt="Loading: skeletons in the shape of the real layout." width="1200" height="750" loading="lazy" decoding="async"><figcaption><b>Loading</b>Skeletons keep the layout, so nothing jumps.</figcaption></figure>
   <figure class="rv" style="--d:2"><img src="img/cs/rp3-state-error.webp?v=1221" alt="Error: data is safe, try again, last synced decision still shown." width="1200" height="823" loading="lazy" decoding="async"><figcaption><b>Error</b>“Your data is safe.” The last synced decision stays usable.</figcaption></figure>
 </div>
-<div class="c"><ul class="k-items rv" style="margin-top:48px">
-  <li><span>A11y</span><div><h3>Audited to WCAG 2.1 AA</h3><p>Fixed three real failures. Confidence is never shown by colour alone.</p></div></li>
-</ul></div>
+<div class="c"><h3 class="rv" style="margin-top:56px">Behind the work</h3><div class="k-folds"><details class="k-fold rv"><summary><span><b>How I built it</b><em>Next.js, FastAPI, Postgres, CI</em></span><i aria-hidden="true">+</i></summary><div class="k-fin"><ul class="k-kv"><li><b>Front end</b><span>Next.js 14, TypeScript, Tailwind on Vercel. Works on a phone.</span></li><li><b>Back end</b><span>FastAPI with migrations, on Render.</span></li><li><b>Data</b><span>Postgres, one business per sign-up, with owner, manager and staff roles.</span></li><li><b>Quality</b><span>Lint, type check, build and API tests on every push.</span></li><li><b>Import</b><span>Reads Tally and Excel, matches columns, changes nothing until Import is clicked.</span></li></ul></div></details><details class="k-fold rv"><summary><span><b>Design system</b><em>One blue, colour that always means something</em></span><i aria-hidden="true">+</i></summary><div class="k-fin"><div class="k-sw"><span style="--c:#0A1A2F">Navy<em>Ink</em></span><span style="--c:#2952F5">Blue<em>One action</em></span><span style="--c:#0A8457">Good<em>On track</em></span><span style="--c:#B25C06">Warning<em>Time running out</em></span><span style="--c:#CD322C">Risk<em>Money at risk</em></span></div><ul class="k-kv"><li><b>Type</b><span>Inter with tabular figures, so rupees line up. Geist Mono for codes.</span></li><li><b>Rule</b><span>Every colour comes with a word, so meaning survives colour blindness.</span></li></ul></div></details><details class="k-fold rv"><summary><span><b>Accessibility audit</b><em>WCAG 2.1 AA, three real fixes</em></span><i aria-hidden="true">+</i></summary><div class="k-fin"><ul class="k-kv"><li><b>Fixed</b><span>Secondary labels at 2.77:1, darkened to pass 4.5:1.</span></li><li><b>Fixed</b><span>Missing language attribute, on a product that answers in Hinglish.</span></li><li><b>Fixed</b><span>A malformed definition list that broke screen reader pairs.</span></li><li><b>By design</b><span>Confidence is never shown by colour alone.</span></li><li><b>Still open</b><span>Two tinted chips at 3.2:1. Not yet tested with a screen reader user.</span></li></ul></div></details></div></div>
 </section>
 
 <section id="impact"><div class="w">
