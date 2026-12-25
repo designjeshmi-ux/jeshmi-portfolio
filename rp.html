@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f%5B%5D=general-sans@400,500,600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Caveat:wght@500&display=swap">
 <link rel="stylesheet" href="cs.css">
-<link rel="stylesheet" href="k.css?v=1222b">
+<link rel="stylesheet" href="k.css?v=1226">
 <style>
 </style>
 </head>
@@ -146,8 +146,16 @@
 <div class="c"><h3 class="rv" style="margin-top:56px">Behind the work</h3><div class="k-folds"><details class="k-fold rv"><summary><span><b>How I built it</b><em>Next.js, FastAPI, Postgres, CI</em></span><i aria-hidden="true">+</i></summary><div class="k-fin"><ul class="k-kv"><li><b>Front end</b><span>Next.js 14, TypeScript, Tailwind on Vercel. Works on a phone.</span></li><li><b>Back end</b><span>FastAPI with migrations, on Render.</span></li><li><b>Data</b><span>Postgres, one business per sign-up, with owner, manager and staff roles.</span></li><li><b>Quality</b><span>Lint, type check, build and API tests on every push.</span></li><li><b>Import</b><span>Reads Tally and Excel, matches columns, changes nothing until Import is clicked.</span></li></ul></div></details><details class="k-fold rv"><summary><span><b>Design system</b><em>One blue, colour that always means something</em></span><i aria-hidden="true">+</i></summary><div class="k-fin"><div class="k-sw"><span style="--c:#0A1A2F">Navy<em>Ink</em></span><span style="--c:#2952F5">Blue<em>One action</em></span><span style="--c:#0A8457">Good<em>On track</em></span><span style="--c:#B25C06">Warning<em>Time running out</em></span><span style="--c:#CD322C">Risk<em>Money at risk</em></span></div><ul class="k-kv"><li><b>Type</b><span>Inter with tabular figures, so rupees line up. Geist Mono for codes.</span></li><li><b>Rule</b><span>Every colour comes with a word, so meaning survives colour blindness.</span></li></ul></div></details><details class="k-fold rv"><summary><span><b>Accessibility audit</b><em>WCAG 2.1 AA, three real fixes</em></span><i aria-hidden="true">+</i></summary><div class="k-fin"><ul class="k-kv"><li><b>Fixed</b><span>Secondary labels at 2.77:1, darkened to pass 4.5:1.</span></li><li><b>Fixed</b><span>Missing language attribute, on a product that answers in Hinglish.</span></li><li><b>Fixed</b><span>A malformed definition list that broke screen reader pairs.</span></li><li><b>By design</b><span>Confidence is never shown by colour alone.</span></li><li><b>Still open</b><span>Two tinted chips at 3.2:1. Not yet tested with a screen reader user.</span></li></ul></div></details></div></div>
 </section>
 
+<section id="front-door"><div class="c">
+  <p class="eye rv"><b>06</b> The front door</p>
+  <h2 class="rv">A shop owner meets it here first.</h2>
+  <p class="rv">The marketing site, designed in the same system as the product. It leads with a real decision and a real question in Hinglish, not a feature list.</p>
+</div>
+<figure class="k-shot k-long rv"><div class="k-win" tabindex="0" aria-label="RetailPilot landing page, scrolls through on its own"><img src="img/cs/rp3-landing-1200.webp?v=1226" srcset="img/cs/rp3-landing-1200.webp?v=1226 1200w, img/cs/rp3-landing.webp?v=1226 2880w" sizes="(max-width:1100px) 94vw, 1040px" alt="RetailPilot landing page: headline The data analyst your shop never had, a Hinglish question with its answer beside a stockout decision card, sources it reads (Tally, Vyapar, Marg, Busy, Excel), three trust points, ask in English or Hinglish, the Monday WhatsApp report, Rs 100 a month pricing, and a final call to try the demo shop." width="2880" height="7686" loading="lazy" decoding="async"></div><figcaption>Hover to pause. The whole page, top to bottom.</figcaption></figure>
+</section>
+
 <section id="impact"><div class="w">
-  <div style="max-width:var(--col)"><p class="eye rv"><b>06</b> Impact</p>
+  <div style="max-width:var(--col)"><p class="eye rv"><b>07</b> Impact</p>
   <h2 class="rv">Back to the three problems.</h2></div>
   <div class="k-impact rv">
     <div><b>30 → 3 min</b><span>per reorder decision (P1)</span></div>
@@ -159,7 +167,7 @@
 </div></section>
 
 <section id="next"><div class="c">
-  <p class="eye rv"><b>07</b> What’s next <span class="k-tag wip" style="margin:0">In design</span></p>
+  <p class="eye rv"><b>08</b> What’s next <span class="k-tag wip" style="margin:0">In design</span></p>
   <h2 class="rv">Taking the decision to WhatsApp.</h2>
   <p class="rv">Owners already have billing reports. They just don’t open them. So v2 sends one decision a morning to WhatsApp.</p>
 </div>
@@ -167,7 +175,7 @@
 </section>
 
 <section id="reflection"><div class="w">
-  <div style="max-width:var(--col)"><p class="eye rv"><b>08</b> Reflection</p>
+  <div style="max-width:var(--col)"><p class="eye rv"><b>09</b> Reflection</p>
   <h2 class="rv">What I’d tell myself on day one.</h2></div>
   <div class="k-refl">
     <div class="rv"><h3>Building is a design review</h3><p>Typing “25 units” in Figma cost nothing. Making the product calculate it exposed every hidden decision.</p></div>

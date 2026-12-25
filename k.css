@@ -130,3 +130,12 @@
 .k-step.side>.k-phones{margin:0;padding:0}.k-step.side>.k-phones figure{width:100%}
 .k-plain{max-width:var(--wide);margin:0 auto;padding:0 24px}
 @media(max-width:760px){.k-step.side{grid-template-columns:1fr;gap:24px}.k-step.side>.k-phones figure{width:min(260px,70vw);flex:none}}
+/* a tall page shown whole: a window that scrolls through it, pausing on hover */
+.k-long .k-win{--fh:620px;position:relative;height:var(--fh);overflow:hidden;border-radius:16px;
+  box-shadow:0 0 0 1px rgba(11,11,12,.08),0 24px 60px -30px rgba(11,11,12,.25);background:#fff}
+.k-long .k-win img{display:block;width:100%;height:auto;border-radius:0;box-shadow:none;
+  animation:kpan 26s cubic-bezier(.45,0,.55,1) 1.5s infinite alternate}
+.k-long .k-win:hover img,.k-long .k-win:focus img{animation-play-state:paused}
+@keyframes kpan{0%,6%{transform:translateY(0)}94%,100%{transform:translateY(calc(-100% + var(--fh)))}}
+@media (max-width:700px){.k-long .k-win{--fh:460px}}
+@media (prefers-reduced-motion:reduce){.k-long .k-win{overflow:auto}.k-long .k-win img{animation:none}}
