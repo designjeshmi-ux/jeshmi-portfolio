@@ -407,6 +407,33 @@ body{counter-reset:sec}
 #dh-gst.on{background:rgba(255,255,255,.92);color:#111;border-color:transparent}
 #dh-gst.on .dh-mi{background:#2e9c4a;animation:dhbreath 1.6s ease-in-out infinite}
 @keyframes dhbreath{50%{opacity:.35}}
+
+/* ── path as a journey: four stops on one line that draws in ── */
+.jr{list-style:none;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);margin-top:var(--s6);padding-top:34px}
+.jr::before{content:"";position:absolute;left:0;right:0;top:6px;height:1px;background:var(--hair)}
+.jr::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;margin-top:-.5px;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.16,1,.3,1) .2s}
+.jr.drawn::after{transform:scaleX(1)}
+.jr-s{position:relative;display:flex;flex-direction:column;padding:clamp(18px,2vw,26px);border-radius:22px;background:color-mix(in srgb,var(--ink) 3.5%,var(--bg));border:1px solid var(--hair);min-height:100%}
+.jr-s::before{content:"";position:absolute;top:-34px;left:clamp(18px,2vw,26px);width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.jr-y{font-size:clamp(34px,3.4vw,52px);font-weight:500;letter-spacing:-.045em;line-height:1}
+.jr-k{margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:8px}
+.jr-s h3{margin-top:14px;font-size:17px;font-weight:500;letter-spacing:-.015em;line-height:1.3}
+.jr-s p{margin-top:8px;font-size:14px;line-height:1.55;color:var(--mid)}
+.jr-b{align-self:flex-start;margin-top:14px;font-family:var(--mono);font-size:11.5px;padding:6px 10px;border-radius:99px;background:color-mix(in srgb,var(--grn-l) 18%,transparent);color:var(--ink)}
+.jr-d{margin-top:auto;padding-top:18px;font-family:var(--mono);font-size:11px;color:var(--faint)}
+.jr-now{background:#0E110D;border-color:color-mix(in srgb,#A8D78E 32%,transparent);color:#F4F4F2}
+.jr-now .jr-k,.jr-now .jr-d{color:#8E948A}.jr-now p{color:#B4B9AF}
+.jr-now::before{background:#A8D78E;border-color:#A8D78E;box-shadow:0 0 0 5px color-mix(in srgb,#A8D78E 25%,transparent)}
+.jr-now .jr-k i{width:7px;height:7px;border-radius:50%;background:#A8D78E;animation:blink 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:no-preference){.jr-s{transition:transform .5s cubic-bezier(.16,1,.3,1)}.jr-s:hover{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.jr::after{transition:none;transform:scaleX(1)}}
+@media (max-width:899px){
+  .jr{grid-template-columns:1fr;padding:0 0 0 30px}
+  .jr::before,.jr::after{left:6px;right:auto;top:0;bottom:0;width:1px;height:auto}
+  .jr::after{width:2px;margin:0 0 0 -.5px;transform-origin:50% 0;transform:scaleY(0)}
+  .jr.drawn::after{transform:scaleY(1)}
+  .jr-s::before{top:26px;left:-30px}
+}
 </style>
 
 <a class="skip" href="#work">Skip to work</a>
@@ -551,27 +578,18 @@ body{counter-reset:sec}
 </section>
 
 <section id="path" class="wrap">
-  <div class="sh rv"><h2>Path</h2><span class="lbl">Newest first</span></div>
-  <ul class="xp">
-    <li class="rv"><span class="when">Jul 2025 – now<b>Contract</b></span>
-      <div><h3>Product &amp; UX designer, with a small design team</h3>
-      <p>Own features end to end across three client engagements, working alongside founders, a product lead and the engineers who build it: gather requirements, write the problem statement, take it from wireframes to high-fidelity prototypes, then run handoff and review the built screens against the spec. I present rationale to stakeholders and revise from their feedback. Client work is under NDA.</p></div></li>
-    <li class="rv"><span class="when">Jul 2025 – Jul 2026<b>Education</b></span>
-      <div><h3>PG diploma in Visual Design and User Experience, IIT Hyderabad</h3>
-      <p>Alongside contract work. My capstone was RetailPilot, which I later built and shipped.</p></div></li>
-    <li class="rv"><span class="when">Aug 2024 – Jan 2025<b>Employment</b></span>
-      <div><h3>UX designer, Innovatum</h3>
-      <dl class="nda">
-        <div><dt>Problem</dt><dd>Users were dropping off before finishing key tasks.</dd></div>
-        <div><dt>Diagnosis</dt><dd>A wayfinding problem, not a content gap.</dd></div>
-        <div><dt>What I did</dt><dd>Restructured the information architecture and navigation around task priority.</dd></div>
-        <div><dt>Result</dt><dd><b>Task completion rose 27%.</b> Shipped to real users.</dd></div>
-      </dl>
-      <p>Worked with a product manager and two engineers through discovery, testing and release. Under NDA, so no screens here — happy to walk through it on a call.</p></div></li>
-    <li class="rv"><span class="when">Jan 2023 – Jun 2024<b>Freelance · Fiverr</b></span>
-      <div><h3>Graphic designer</h3>
-      <p>Brand identities, landing pages and digital assets for small businesses.</p></div></li>
-  </ul>
+  <div class="sh rv"><h2>Path</h2><span class="lbl">2023 to now</span></div>
+  <ol class="jr" aria-label="Path, oldest to newest">
+    <li class="jr-s rv"><span class="jr-y">2023</span><span class="jr-k">Freelance · Fiverr</span>
+      <h3>Graphic designer</h3><p>Brand identities, landing pages and digital assets for small businesses.</p><span class="jr-d">Jan 2023 – Jun 2024</span></li>
+    <li class="jr-s rv"><span class="jr-y">2024</span><span class="jr-k">Employment</span>
+      <h3>UX designer, Innovatum</h3><p>Restructured the information architecture and navigation around task priority, with a PM and two engineers.</p>
+      <span class="jr-b">+27% task completion</span><span class="jr-d">Aug 2024 – Jan 2025</span></li>
+    <li class="jr-s rv"><span class="jr-y">2025</span><span class="jr-k">Education</span>
+      <h3>PG diploma in Visual Design and UX, IIT Hyderabad</h3><p>Alongside contract work. My capstone was RetailPilot, which I later built and shipped.</p><span class="jr-d">Jul 2025 – Jul 2026</span></li>
+    <li class="jr-s jr-now rv"><span class="jr-y">Now</span><span class="jr-k"><i></i>Contract</span>
+      <h3>Product &amp; UX designer, with a small design team</h3><p>Features end to end across three client engagements, from the problem statement to reviewing what ships. Client work is under NDA.</p><span class="jr-d">Jul 2025 – now</span></li>
+  </ol>
   <p class="toolhead rv">Tools I reach for</p>
   <div class="tools rv">
     <span><img src="img/tool-figma.png" alt="">Figma <b>&nbsp;flows into screens</b></span>
@@ -1223,7 +1241,7 @@ function startSound(){const a=audio();if(!a)return false;if(windG)return true;
   const nb=a.createBuffer(1,a.sampleRate*2,a.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   const src=a.createBufferSource();src.buffer=nb;src.loop=true;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=600;f.Q.value=.5;
   windG=a.createGain();windG.gain.value=0;src.connect(f);f.connect(windG);windG.connect(a.destination);src.start();return true}
-function sound(){if(soundOn&&windG)windG.gain.setTargetAtTime(visible?.006+gust*.28:0,actx.currentTime,.12)}
+function sound(){if(soundOn&&windG)windG.gain.setTargetAtTime(visible?(an?.004+gust*.07:.006+gust*.28):0,actx.currentTime,.12)}
 function puff(){if(!soundOn||!actx)return;const n=actx.currentTime;if(n-lastPuff<.07)return;lastPuff=n;
   const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.setValueAtTime(1500+Math.random()*800,n);o.frequency.exponentialRampToValueAtTime(800,n+.06);
   g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.01,n+.004);g.gain.exponentialRampToValueAtTime(.0001,n+.07);o.connect(g);g.connect(actx.destination);o.start(n);o.stop(n+.08)}
@@ -1286,9 +1304,15 @@ async function start(){if(on||busy)return;busy=true;
   try{await m.onclick()}catch(e){}
   on=m.getAttribute('aria-pressed')==='true';busy=false;g.classList.toggle('on',on);
   lbl.textContent=on?'Listening · blow on it':'Mic is off · hold to blow'}
+const snd=document.getElementById('dh-snd');
+const sound1=()=>{if(snd&&snd.getAttribute('aria-pressed')!=='true')snd.onclick()};
+g.addEventListener('pointerdown',sound1);g.addEventListener('keydown',sound1);
 g.addEventListener('click',start);
 const lv=document.getElementById('dh-lv');
 (function pulse(){if(on&&lv&&dot){const v=parseFloat(lv.style.width)||0;dot.style.transform=`scale(${1+v/45})`}requestAnimationFrame(pulse)})();
 try{navigator.permissions.query({name:'microphone'}).then(p=>{if(p.state==='granted')start()}).catch(()=>{})}catch(e){}
 })();
+</script>
+<script>
+(()=>{const j=document.querySelector('.jr');if(!j)return;new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){j.classList.add('drawn');o.disconnect()}}),{threshold:.25}).observe(j)})();
 </script>
