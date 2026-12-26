@@ -318,8 +318,20 @@ canvas.bugs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
   #work .wk:nth-of-type(2) .media{order:2}
 }
 @media (max-width:899px){#work .wk-txt{margin-top:var(--s4)}}
-#work a.wk.wk-nda{margin:var(--s5) 0 0;max-width:none}
-#work .wk-nda .tags::before{content:"04";font-family:var(--mono);color:var(--faint);margin-right:10px}
+
+#work a.wk.wk-nda{background:none;border:0;border-radius:0;margin:0;padding:var(--s7) 0}
+#work .wk .media.nda-cover{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,2.6vw,36px);border-radius:22px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--ink) 4%,var(--bg)),color-mix(in srgb,var(--grn-l) 10%,var(--bg)));border:1px solid var(--hair)}
+.nc-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.nc-stat b{display:block;font-size:clamp(64px,8vw,120px);font-weight:500;letter-spacing:-.05em;line-height:.9;color:var(--ink)}
+.nc-foot{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.nc-stat span{display:block;margin-top:10px;font-size:15px;color:var(--mid)}
+#work .wk-nda .nda-facts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--s3)}
+@media (min-width:900px){
+  #work .wk.wk-nda{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,88px);align-items:center}
+  #work .wk.wk-nda .media{order:2}
+}
+#about .port img{border-radius:22px}
 </style>
 
 <a class="skip" href="#work">Skip to work</a>
@@ -406,11 +418,18 @@ canvas.bugs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
   </a>
 
   <a class="wk wk-nda rv" href="mailto:design.jeshmi@gmail.com?subject=Innovatum%20walkthrough">
+    <span class="media nda-cover" aria-hidden="true">
+      <span class="nc-top"><span>Innovatum · EdTech</span><span>Under NDA</span></span>
+      <span class="nc-stat"><b>+27%</b><span>task completion after the redesign</span></span>
+      <span class="nc-foot">Research · Information architecture · Navigation · Testing</span>
+    </span>
+    <span class="wk-txt">
     <span class="tags"><span>Shipped with a team</span><span>· EdTech</span><span>· Innovatum, under NDA</span></span>
     <h3>Helping people finish what they came to do</h3>
-    <p class="out">Users of an edtech product were dropping off before finishing key tasks. Research showed it was a wayfinding problem, not missing content. I restructured the information architecture and navigation around task priority, working with a product manager and two engineers from discovery to release.</p>
-    <dl class="nda-facts"><div><dt>Result</dt><dd><b>+27%</b> task completion</dd></div><div><dt>Team</dt><dd>PM, 2 engineers, me</dd></div><div><dt>My part</dt><dd>Research, IA, navigation, testing</dd></div></dl>
-    <span class="more">Under NDA, so no screens here. Ask me for a walkthrough →</span>
+    <p class="out">Users of an edtech product were dropping off before finishing key tasks. Research showed it was a wayfinding problem, not missing content. I restructured the information architecture and navigation around task priority, and task completion rose <b>27%</b>.</p>
+    <dl class="nda-facts"><div><dt>Team</dt><dd>PM, 2 engineers, me</dd></div><div><dt>My part</dt><dd>Research, IA, navigation, testing</dd></div></dl>
+    <span class="more">Screens are under NDA. Ask me for a walkthrough →</span>
+    </span>
   </a>
 </section>
 
@@ -436,7 +455,7 @@ canvas.bugs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
   <div class="sh rv"><h2>Why I design this way</h2></div>
   <div class="me">
     <figure class="port rv">
-      <img src="img/me-420.webp" srcset="img/me-420.webp 420w, img/me.webp 760w"
+      <img src="img/me-v2-420.webp" srcset="img/me-v2-420.webp 420w, img/me-v2.webp 760w"
         sizes="(max-width:860px) 240px, 330px" width="760" height="950"
         alt="Jeshmi Hamitkhani" loading="lazy">
       <figcaption>Jeshmi Hamitkhani · Bengaluru</figcaption>
