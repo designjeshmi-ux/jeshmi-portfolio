@@ -434,6 +434,27 @@ body{counter-reset:sec}
   .jr.drawn::after{transform:scaleY(1)}
   .jr-s::before{top:26px;left:-30px}
 }
+
+/* ── tools as a small workbench: three stages, each tool with what it's for ── */
+.bench{margin-top:var(--s7)}
+.bench-h{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.bench-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);margin-top:var(--s3)}
+.bench-c{position:relative;padding:clamp(18px,2vw,24px);border-radius:22px;border:1px solid var(--hair);background:var(--bg)}
+.bench-c:not(:last-child)::after{content:"→";position:absolute;right:calc(-1 * clamp(12px,1.4vw,20px) / 2 - 7px);top:50%;transform:translateY(-50%);
+  font-size:14px;color:var(--faint);background:var(--bg);width:14px;text-align:center;z-index:1}
+.bench-k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.bench-c ul{list-style:none;margin-top:14px;display:grid;gap:12px}
+.bench-c li{display:flex;align-items:center;gap:12px}
+.bench-c img{width:36px;height:36px;border-radius:10px;flex:none;box-shadow:0 0 0 1px var(--hair);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.bench-c li span{display:flex;flex-direction:column;line-height:1.25}
+.bench-c b{font-size:15px;font-weight:500;letter-spacing:-.01em}
+.bench-c em{font-style:normal;font-size:13px;color:var(--mid);margin-top:2px}
+@media (prefers-reduced-motion:no-preference){
+  .bench-c:hover img{transform:rotate(-8deg) scale(1.06)}
+  .bench-c:hover li:nth-child(2) img{transform:rotate(6deg) scale(1.06)}
+  .bench-c:hover li:nth-child(3) img{transform:rotate(-4deg) scale(1.06)}
+}
+@media (max-width:899px){.bench-g{grid-template-columns:1fr}.bench-c:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:calc(-1 * clamp(12px,1.4vw,20px) / 2 - 9px);transform:translateX(-50%)}}
 </style>
 
 <a class="skip" href="#work">Skip to work</a>
@@ -590,15 +611,13 @@ body{counter-reset:sec}
     <li class="jr-s jr-now rv"><span class="jr-y">Now</span><span class="jr-k"><i></i>Contract</span>
       <h3>Product &amp; UX designer, with a small design team</h3><p>Features end to end across three client engagements, from the problem statement to reviewing what ships. Client work is under NDA.</p><span class="jr-d">Jul 2025 – now</span></li>
   </ol>
-  <p class="toolhead rv">Tools I reach for</p>
-  <div class="tools rv">
-    <span><img src="img/tool-figma.png" alt="">Figma <b>&nbsp;flows into screens</b></span>
-    <span><img src="img/tool-framer.png" alt="">Framer <b>&nbsp;design to live site</b></span>
-    <span><img src="img/tool-lovable.png" alt="">Lovable <b>&nbsp;fast prototypes</b></span>
-    <span><img src="img/tool-cursor.png" alt="">Cursor <b>&nbsp;closer to the code</b></span>
-    <span><img src="img/tool-antigravity.png" alt="">Antigravity <b>&nbsp;agent-first building</b></span>
-    <span><img src="img/tool-claude.png" alt="">Claude <b>&nbsp;messy problems</b></span>
-    <span><img src="img/tool-chatgpt.png" alt="">ChatGPT <b>&nbsp;copy and edge cases</b></span>
+  <div class="bench">
+    <p class="bench-h rv">How I work, and what I reach for</p>
+    <div class="bench-g">
+      <div class="bench-c rv"><span class="bench-k">01 · Shape</span><ul><li><img src="img/tool-figma.png" alt="" width="36" height="36"><span><b>Figma</b><em>Flows into screens</em></span></li><li><img src="img/tool-framer.png" alt="" width="36" height="36"><span><b>Framer</b><em>Design to live site</em></span></li></ul></div>
+      <div class="bench-c rv"><span class="bench-k">02 · Prototype</span><ul><li><img src="img/tool-lovable.png" alt="" width="36" height="36"><span><b>Lovable</b><em>Fast prototypes</em></span></li><li><img src="img/tool-cursor.png" alt="" width="36" height="36"><span><b>Cursor</b><em>Closer to the code</em></span></li><li><img src="img/tool-antigravity.png" alt="" width="36" height="36"><span><b>Antigravity</b><em>Agent-first building</em></span></li></ul></div>
+      <div class="bench-c rv"><span class="bench-k">03 · Think</span><ul><li><img src="img/tool-claude.png" alt="" width="36" height="36"><span><b>Claude</b><em>Messy problems</em></span></li><li><img src="img/tool-chatgpt.png" alt="" width="36" height="36"><span><b>ChatGPT</b><em>Copy and edge cases</em></span></li></ul></div>
+    </div>
   </div>
 </section>
 
