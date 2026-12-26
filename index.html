@@ -400,6 +400,13 @@ body{counter-reset:sec}
 @media (max-width:900px){.dh-pov{max-width:none}}
 .dh-index .t em{display:block;margin:3px 0 0;font-size:14.5px}
 .dh-index a{align-items:start}.dh-index .n,.dh-index .m{padding-top:4px}
+
+/* blow with your breath: one tap to allow the mic, then just blow */
+.dh-acts #dh-gst{display:inline-flex;align-items:center;gap:9px}
+.dh-mi{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.85;flex:none;transition:transform .12s}
+#dh-gst.on{background:rgba(255,255,255,.92);color:#111;border-color:transparent}
+#dh-gst.on .dh-mi{background:#2e9c4a;animation:dhbreath 1.6s ease-in-out infinite}
+@keyframes dhbreath{50%{opacity:.35}}
 </style>
 
 <a class="skip" href="#work">Skip to work</a>
@@ -434,7 +441,7 @@ body{counter-reset:sec}
       <div>
         <div class="dh-acts">
           <button type="button" id="dh-mic" aria-pressed="false">Use mic<span class="lv" id="dh-lv"></span></button>
-          <button type="button" id="dh-gst">Hold to blow</button>
+          <button type="button" id="dh-gst"><i class="dh-mi" aria-hidden="true"></i><span id="dh-gl">Tap, then blow</span></button>
           <button type="button" id="dh-snd" aria-pressed="false">Sound</button>
         </div>
         <div class="dh-note" id="dh-note"></div>
@@ -1233,7 +1240,7 @@ $('dh-mic').onclick=async()=>{
   const a=audio(),src=a.createMediaStreamSource(mic);an=a.createAnalyser();an.fftSize=1024;md=new Float32Array(an.fftSize);src.connect(an);
   $('dh-mic').setAttribute('aria-pressed','true');$('dh-mic').firstChild.nodeValue='Listening';$('dh-note').textContent='Blow towards your screen, like a dandelion. Tap again to stop.'};
 function listen(){if(!an)return;an.getFloatTimeDomainData(md);let s=0;for(let i=0;i<md.length;i++)s+=md[i]*md[i];
-  micG=Math.min(1,Math.max(0,(Math.sqrt(s/md.length)-.018)/.11));$('dh-lv').style.width=Math.round(micG*100)+'%'}
+  micG=Math.min(1,Math.max(0,(Math.sqrt(s/md.length)-.012)/.07));$('dh-lv').style.width=Math.round(micG*100)+'%'}
 const gb=$('dh-gst');
 gb.addEventListener('pointerdown',e=>{btnGust=true;try{gb.setPointerCapture(e.pointerId)}catch(_){}});
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>gb.addEventListener(ev,()=>btnGust=false));
@@ -1270,4 +1277,18 @@ addEventListener('resize',()=>{fit();tick()});addEventListener('load',()=>{fit()
 /* Bengaluru, right now */
 (()=>{const el=document.getElementById('blrt');if(!el)return;
 const f=()=>{try{el.textContent=new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'})+' IST'}catch(e){}};f();setInterval(f,30000)})();
+</script>
+<script>
+/* "phoo": tap once to let the page hear you, then blow on the dandelion */
+(()=>{const g=document.getElementById('dh-gst'),m=document.getElementById('dh-mic'),lbl=document.getElementById('dh-gl'),dot=g&&g.querySelector('.dh-mi');if(!g||!m||!lbl)return;
+let on=false,busy=false;
+async function start(){if(on||busy)return;busy=true;
+  try{await m.onclick()}catch(e){}
+  on=m.getAttribute('aria-pressed')==='true';busy=false;g.classList.toggle('on',on);
+  lbl.textContent=on?'Listening · blow on it':'Mic is off · hold to blow'}
+g.addEventListener('click',start);
+const lv=document.getElementById('dh-lv');
+(function pulse(){if(on&&lv&&dot){const v=parseFloat(lv.style.width)||0;dot.style.transform=`scale(${1+v/45})`}requestAnimationFrame(pulse)})();
+try{navigator.permissions.query({name:'microphone'}).then(p=>{if(p.state==='granted')start()}).catch(()=>{})}catch(e){}
+})();
 </script>
