@@ -265,7 +265,7 @@ canvas.bugs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 .dh-index .m::after{content:" →";opacity:0;transition:opacity .25s}
 .dh-index a:hover,.dh-index a:focus-visible{background:color-mix(in srgb,var(--ink) 4%,transparent);padding-left:10px}
 .dh-index a:hover .m::after,.dh-index a:focus-visible .m::after{opacity:1}
-.dh-frame{position:relative;border-radius:28px;overflow:hidden;background:#9cc3e3;isolation:isolate}
+.dh-frame{position:relative;border-radius:0;overflow:hidden;background:#9cc3e3;isolation:isolate}
 .dh-frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .dh-frame::before{content:"";position:absolute;left:0;right:0;top:0;height:30%;z-index:1;background:linear-gradient(rgba(18,44,72,.34),rgba(18,44,72,0));pointer-events:none}
 .dh-frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(rgba(20,40,20,0),rgba(20,40,20,.28));pointer-events:none}
@@ -290,7 +290,7 @@ canvas.bugs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
   .dh-wish img{animation:dhwrite 2.2s cubic-bezier(.45,.05,.3,1) .9s both}
 }
 @keyframes dhup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes dhreveal{from{clip-path:inset(8% 0 8% 12% round 28px);opacity:.4}to{clip-path:inset(0 0 0 0 round 28px);opacity:1}}
+@keyframes dhreveal{from{clip-path:inset(8% 0 8% 12%);opacity:.4}to{clip-path:inset(0 0 0 0);opacity:1}}
 @keyframes dhwrite{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @media (max-width:900px){.dh{grid-template-columns:1fr;height:auto;max-height:none;min-height:0;gap:24px;padding:28px var(--gut)}.dh-lead{max-width:none}.dh-frame{height:68svh;max-height:620px}}
 @media (max-width:420px){.dh-index .t em{display:block;margin:2px 0 0}}
