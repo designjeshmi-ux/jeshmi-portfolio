@@ -386,6 +386,20 @@ body{counter-reset:sec}
 .close{margin:0 14px;border-radius:0 0 32px 32px;overflow:hidden;margin-bottom:14px}
 .close::before{background:linear-gradient(#0E110D,rgba(14,17,13,.25) 45%,transparent 70%)!important}
 @media (max-width:899px){#work .wk{border-radius:24px}#play,.end,.close{margin-left:8px;margin-right:8px}#play,.end{padding-left:calc(var(--gut) - 8px);padding-right:calc(var(--gut) - 8px)}}
+
+/* ── calm pass: one edge for the bar and the page, a quieter left side, one control on the photo ── */
+.nav .in{max-width:none;padding-left:var(--gut);padding-right:var(--gut)}
+.dh h1{font-size:clamp(60px,7.4vw,118px)}
+.dh-pov{max-width:22ch;color:var(--ink);font-size:clamp(20px,1.9vw,26px);line-height:1.3}
+.dh-open{margin-top:18px}
+.dh-lead{justify-content:center;gap:0}
+.dh-index{margin-top:clamp(40px,6vh,72px)}
+.dh-index a{padding:17px 4px}
+.dh-wish small,.dh-count,#dh-mic,#dh-snd,.dh-note{display:none}
+.dh-acts button{min-height:40px;padding:0 16px;font-size:13px}
+@media (max-width:900px){.dh-pov{max-width:none}}
+.dh-index .t em{display:block;margin:3px 0 0;font-size:14.5px}
+.dh-index a{align-items:start}.dh-index .n,.dh-index .m{padding-top:4px}
 </style>
 
 <a class="skip" href="#work">Skip to work</a>
@@ -405,7 +419,7 @@ body{counter-reset:sec}
   <div class="dh-lead">
     <span class="dh-meta">Product designer · Bengaluru</span>
     <h1>Jeshmi</h1>
-    <p class="dh-pov"><b>I design the decision, not the dashboard.</b> B2B SaaS and AI products where somebody has to make a call with messy data.</p>
+    <p class="dh-pov">I design the decision, not the dashboard.</p>
     <span class="dh-open"><i></i>Open to product design roles · can join immediately</span>
     <ol class="dh-index" aria-label="Case studies">
       <li><a href="rp.html" data-k="0"><span class="n">01</span><span class="t">RetailPilot <em>a decision inbox for retail stock</em></span><span class="m">Shipped · 2026</span></a></li>
