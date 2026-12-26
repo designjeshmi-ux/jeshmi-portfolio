@@ -269,12 +269,7 @@ canvas.bugs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 .dh-frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .dh-frame::before{content:"";position:absolute;left:0;right:0;top:0;height:30%;z-index:1;background:linear-gradient(rgba(18,44,72,.34),rgba(18,44,72,0));pointer-events:none}
 .dh-frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(rgba(20,40,20,0),rgba(20,40,20,.28));pointer-events:none}
-.dh-peek{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .45s;pointer-events:none;background:#0d0f0c}
-.dh-peek img,.dh-peek video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.dh-peek .bgi{object-fit:cover;filter:blur(28px) saturate(1.1);transform:scale(1.25);opacity:.85}
-.dh-peek.on{opacity:1}
 .dh-ov{position:absolute;inset:0;z-index:3;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:18px;transition:opacity .3s}
-.dh-frame.dh-peeking .dh-ov{opacity:0}
 .dh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:6px 8px}
 .dh-wish{color:#fff;font-size:15px}
 .dh-wish img{display:block;width:clamp(220px,24vw,340px);height:auto;filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 2px 12px rgba(20,50,80,.45))}
@@ -299,6 +294,32 @@ canvas.bugs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 @keyframes dhwrite{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @media (max-width:900px){.dh{grid-template-columns:1fr;height:auto;max-height:none;min-height:0;gap:24px;padding:28px var(--gut)}.dh-lead{max-width:none}.dh-frame{height:68svh;max-height:620px}}
 @media (max-width:420px){.dh-index .t em{display:block;margin:2px 0 0}}
+
+/* ── the close: the same morning meadow the page opened on ── */
+.close{position:relative;margin-top:34px;height:clamp(240px,34vw,380px);background:url(img/dandelion/bg.webp?v=1226) center 88%/cover no-repeat;display:flex;align-items:flex-end}
+.close::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--bg),color-mix(in srgb,var(--bg) 30%,transparent) 50%,transparent)}
+.close-in{position:relative;width:100%;max-width:1080px;margin:0 auto;padding:0 var(--gut) 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.close-in p{font-size:clamp(20px,2.2vw,26px);font-weight:500;letter-spacing:-.02em;color:#fff;text-shadow:0 1px 14px rgba(20,40,20,.45)}
+.close-in button{font:500 14px/1 var(--sans);min-height:46px;padding:0 18px;border-radius:999px;border:0;background:#111;color:#fff;cursor:pointer}
+.close-in button:hover{opacity:.86}.close-in button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* ── work, in the same system as the top: one left edge, mono numbers, rounded frames, room to breathe ── */
+#work.wrap{max-width:none;padding:0 var(--gut);counter-reset:wk}
+#work .sh{border-bottom:1px solid var(--hair);padding-bottom:var(--s3)}
+#work .sh h2{font-size:clamp(34px,4.4vw,60px);letter-spacing:-.045em;line-height:1}
+#work .wk{padding:var(--s7) 0;counter-increment:wk}
+#work .wk:not(.wk-nda) .media{margin-top:0;max-width:none;border-radius:22px}
+#work .wk-txt{display:block}
+#work .wk-txt::before{content:counter(wk,decimal-leading-zero);display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--faint);margin-bottom:14px}
+#work .wk h3{max-width:18ch}
+@media (min-width:900px){
+  #work .wk:not(.wk-nda){display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,88px);align-items:center}
+  #work .wk:nth-of-type(2){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  #work .wk:nth-of-type(2) .media{order:2}
+}
+@media (max-width:899px){#work .wk-txt{margin-top:var(--s4)}}
+#work a.wk.wk-nda{margin:var(--s5) 0 0;max-width:none}
+#work .wk-nda .tags::before{content:"04";font-family:var(--mono);color:var(--faint);margin-right:10px}
 </style>
 
 <a class="skip" href="#work">Skip to work</a>
@@ -328,7 +349,6 @@ canvas.bugs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
   </div>
   <section class="dh-frame" aria-label="A dandelion you can blow on">
     <canvas id="dh-c" role="img" aria-label="A dandelion clock in a sunny meadow; its seeds drift away when you blow on it"></canvas>
-    <div class="dh-peek" id="dh-peek" aria-hidden="true"><img class="bgi" alt=""><img class="fg" alt=""><video muted loop playsinline preload="none"></video></div>
     <div class="dh-ov">
       <div class="dh-top"><p class="dh-wish" id="dh-wish"><img src="img/dandelion/wish.webp?v=1226" alt="Make a wish" width="874" height="163"><small>Blow on it, or hold B · three seeds are my work</small></p><span class="dh-count" id="dh-count">96 seeds</span></div>
       <div>
@@ -347,36 +367,42 @@ canvas.bugs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
   <div class="sh rv"><h2>Selected work</h2><span class="lbl">One shipped · two concepts</span></div>
 
   <a class="wk rv" href="rp.html">
-    <span class="tags"><span class="liv">● Shipped &amp; live</span><span>· AI, B2B SaaS</span><span>· Web app</span><span>· Designed &amp; built</span></span>
-    <h3>RetailPilot — a decision inbox for retail stock</h3>
-    <p class="out">Operations managers were piecing one reorder together across a spreadsheet, phone calls and the ERP, and still could not say whether it was the right call. Managers at 10 marts told me one reorder takes them about 30 minutes. I turned every stock problem into a single card, designed to bring that down to <b>about 3</b>. Then I built it and put it in front of real people.</p>
     <span class="media">
       <img src="img/cover-rp-motion-poster.webp?v=1226" srcset="img/cover-rp-motion-poster-800.webp?v=1226 800w, img/cover-rp-motion-poster.webp?v=1226 1600w" sizes="(max-width:880px) 92vw, 780px" alt="RetailPilot decision inbox" loading="lazy" width="1600" height="1100">
       <video data-vid data-src="img/cover-rp-motion.mp4?v=1226" data-src-m="img/cover-rp-motion-m.mp4?v=1226" muted loop playsinline preload="none" aria-hidden="true"></video>
     </span>
+    <span class="wk-txt">
+    <span class="tags"><span class="liv">● Shipped &amp; live</span><span>· AI, B2B SaaS</span><span>· Web app</span><span>· Designed &amp; built</span></span>
+    <h3>RetailPilot — a decision inbox for retail stock</h3>
+    <p class="out">Operations managers were piecing one reorder together across a spreadsheet, phone calls and the ERP, and still could not say whether it was the right call. Managers at 10 marts told me one reorder takes them about 30 minutes. I turned every stock problem into a single card, designed to bring that down to <b>about 3</b>. Then I built it and put it in front of real people.</p>
     <span class="more">Read the case study →</span>
+    </span>
   </a>
 
   <a class="wk rv" href="trip.html">
-    <span class="tags"><span>Product concept</span><span>· EV, mobile</span><span>· Scooter dash + app</span></span>
-    <h3>Trip Confidence — can I make this trip?</h3>
-    <p class="out">EV riders don't want a battery percentage, they want a yes or a no. A trip check that weighs distance, terrain, traffic and riding style, and answers with <b>one verdict and one action</b>.</p>
     <span class="media">
       <img src="img/cover-ola-motion-poster.webp?v=1226b" srcset="img/cover-ola-motion-poster-800.webp?v=1226b 800w, img/cover-ola-motion-poster.webp?v=1226b 1600w" sizes="(max-width:880px) 92vw, 780px" alt="Trip Confidence verdict screen" loading="lazy" width="1600" height="1100">
       <video data-vid data-src="img/cover-ola-motion.mp4?v=1226b" data-src-m="img/cover-ola-motion-m.mp4?v=1226b" muted loop playsinline preload="none" aria-hidden="true"></video>
     </span>
+    <span class="wk-txt">
+    <span class="tags"><span>Product concept</span><span>· EV, mobile</span><span>· Scooter dash + app</span></span>
+    <h3>Trip Confidence — can I make this trip?</h3>
+    <p class="out">EV riders don't want a battery percentage, they want a yes or a no. A trip check that weighs distance, terrain, traffic and riding style, and answers with <b>one verdict and one action</b>.</p>
     <span class="more">Read the case study →</span>
+    </span>
   </a>
 
   <a class="wk rv" href="toing.html">
-    <span class="tags"><span>Feature proposal</span><span>· Consumer, fintech</span><span>· Mobile</span></span>
-    <h3>Toing — order together, settle up automatically</h3>
-    <p class="out">Group food orders fall apart in the group chat: who wants what, who paid, who owes. A shared basket that lets friends <b>decide, order and split the bill in one flow</b>, so nobody chases anyone for money afterwards.</p>
     <span class="media">
       <img src="img/cover-toing-motion-poster.webp?v=1226" srcset="img/cover-toing-motion-poster-800.webp?v=1226 800w, img/cover-toing-motion-poster.webp?v=1226 1600w" sizes="(max-width:880px) 92vw, 780px" alt="Toing group order: starting a group, inviting friends on WhatsApp, everyone adding to one cart" loading="lazy" width="1600" height="1100">
       <video data-vid data-src="img/cover-toing-motion.mp4?v=1226" data-src-m="img/cover-toing-motion-m.mp4?v=1226" muted loop playsinline preload="none" aria-hidden="true"></video>
     </span>
+    <span class="wk-txt">
+    <span class="tags"><span>Feature proposal</span><span>· Consumer, fintech</span><span>· Mobile</span></span>
+    <h3>Toing — order together, settle up automatically</h3>
+    <p class="out">Group food orders fall apart in the group chat: who wants what, who paid, who owes. A shared basket that lets friends <b>decide, order and split the bill in one flow</b>, so nobody chases anyone for money afterwards.</p>
     <span class="more">Read the case study →</span>
+    </span>
   </a>
 
   <a class="wk wk-nda rv" href="mailto:design.jeshmi@gmail.com?subject=Innovatum%20walkthrough">
@@ -454,7 +480,6 @@ canvas.bugs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
   </ul>
   <p class="toolhead rv">Tools I reach for</p>
   <div class="tools rv">
-    <canvas class="beeC" id="beeC" aria-hidden="true"></canvas>
     <span><img src="img/tool-figma.png" alt="">Figma <b>&nbsp;flows into screens</b></span>
     <span><img src="img/tool-framer.png" alt="">Framer <b>&nbsp;design to live site</b></span>
     <span><img src="img/tool-lovable.png" alt="">Lovable <b>&nbsp;fast prototypes</b></span>
@@ -477,13 +502,9 @@ canvas.bugs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
   <div class="foot"><span>© 2026 Jeshmi Hamitkhani</span><span>Designed and built by me</span></div>
 </footer>
 
-<div class="scene">
-  <canvas id="sceneC" tabindex="0" role="img"
-    aria-label="A seeded pixel landscape: an alpine lake below a rocky ridge, with pine forest and wildflowers. Click or press enter to regrow it."></canvas>
-  <canvas class="bugs" id="bugV" aria-hidden="true"></canvas>
-  <p class="scap"><span>Seeded pixel landscape — no two visits draw the same valley</span>
-    <button class="regrow" type="button" id="regrow">↻ Regrow</button></p>
-</div>
+<section class="close" aria-label="Closing">
+  <div class="close-in"><p>Thanks for scrolling this far.</p><button type="button" id="dh-again">Make another wish ↑</button></div>
+</section>
 
 <script>
 /* ═══ one seeded pixel engine — the meadow, drawn at two distances ═══ */
@@ -824,10 +845,10 @@ function alpine(cv,o){
 /* the hero opens on a strip of meadow; the page closes on the whole valley */
 const fieldEl=document.getElementById('fieldC'), fieldM=fieldEl?scenery(fieldEl,{seed:77,px:5}):null;
 const sceneC=document.getElementById('sceneC');
-const valley=alpine(sceneC,{seed:412,px:innerWidth<620?3:4});
+if(sceneC){const valley=alpine(sceneC,{seed:412,px:innerWidth<620?3:4});
 new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){valley.start();ob.disconnect()}}),{threshold:.12})
   .observe(sceneC);
-document.getElementById('regrow').addEventListener('click',e=>{e.stopPropagation();valley.regrow()});
+document.getElementById('regrow')?.addEventListener('click',e=>{e.stopPropagation();valley.regrow()});}
 
 requestAnimationFrame(()=>{document.body.classList.add('go')});
 
@@ -987,7 +1008,7 @@ function critters(cv,o){
   return {start};
 }
 if(document.getElementById('bugH'))critters(document.getElementById('bugH'),{px:5});
-critters(document.getElementById('bugV'),{px:6,ground:true});
+if(document.getElementById('bugV'))critters(document.getElementById('bugV'),{px:6,ground:true});
 
 /* copy email */
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',e=>{
@@ -1017,12 +1038,7 @@ const $=id=>document.getElementById(id);
 const hero=document.querySelector('.dh-frame'), cv=$('dh-c'), ctx=cv.getContext('2d');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ACC=['#2b59ff','#9cb81c','#1e8a3a'];
-const COV=['rp','ola','toing'], VER=['1226','1226b','1226'], peek=$('dh-peek'), pimg=peek.querySelector('.fg'), pbg=peek.querySelector('.bgi'), pvid=peek.querySelector('video');
-document.querySelectorAll('.dh-index a').forEach(a=>{const k=+a.dataset.k; a.parentElement.style.setProperty('--c',ACC[k]);
-  const show=()=>{if(!matchMedia('(hover:hover)').matches)return;pimg.src=pbg.src=`img/cover-${COV[k]}-motion-poster-800.webp?v=${VER[k]}`;peek.classList.add('on');hero.classList.add('dh-peeking');
-    if(!RM){pvid.src=`img/cover-${COV[k]}-motion-m.mp4?v=${VER[k]}`;pvid.play().catch(()=>{})}};
-  const hide=()=>{peek.classList.remove('on');hero.classList.remove('dh-peeking');pvid.pause()};
-  a.addEventListener('mouseenter',show);a.addEventListener('mouseleave',hide);a.addEventListener('focus',show);a.addEventListener('blur',hide)});
+document.querySelectorAll('.dh-index a').forEach(a=>a.parentElement.style.setProperty('--c',ACC[+a.dataset.k]));
 const im={};let loaded=0;
 for(const k in IMG){im[k]=new Image();im[k].onload=()=>{if(++loaded===4)start()};im[k].src=IMG[k]}
 const HEAD={size:640,c:320,r:296}, STEM={w:148,h:1100,rx:81,ry:48}, SEED={w:168,h:260,px:84,py:34};
@@ -1147,7 +1163,8 @@ let rt,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw&&released
 // pause the dandelion when it's scrolled away
 new IntersectionObserver(([en])=>{visible=en.isIntersecting},{threshold:0}).observe(hero);
 function loop(){if(visible){listen();step();draw()}requestAnimationFrame(loop)}
-function start(){build();window.__dh={get led(){return led},setKey:v=>keyGust=v};requestAnimationFrame(loop)}
+function start(){build();window.__dh={get led(){return led},setKey:v=>keyGust=v};
+  $('dh-again')?.addEventListener('click',()=>{scrollTo({top:0,behavior:RM?'auto':'smooth'});document.querySelectorAll('.dh-index li').forEach(l=>l.classList.remove('lit'));setTimeout(build,RM?0:700)});requestAnimationFrame(loop)}
 }
 
 </script>
