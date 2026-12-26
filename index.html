@@ -244,6 +244,61 @@ canvas.bugs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
   h1 span>i,.intro,.rv{transform:none!important;opacity:1!important;transition:none}
   .qd:hover .im img{transform:none}
 }
+
+/* ── hero: name and work on the left, a dandelion you can blow on at the right ── */
+.dh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,72px);height:calc(100svh - 58px);min-height:600px;max-height:980px;padding:14px 14px 14px var(--gut)}
+.dh-lead{display:flex;flex-direction:column;justify-content:center;max-width:560px;width:100%}
+.dh-meta{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:clamp(14px,2vw,22px)}
+.dh h1{font-size:clamp(72px,9.6vw,148px);line-height:.9;letter-spacing:-.055em}
+.dh-pov{margin-top:clamp(20px,2.6vw,30px);max-width:30ch;font-size:clamp(19px,2vw,24px);line-height:1.42;letter-spacing:-.015em;color:var(--mid)}
+.dh-pov b{font-weight:500;color:var(--ink)}
+.dh-open{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-family:var(--mono);font-size:12.5px;color:var(--mid)}
+.dh-open i{width:8px;height:8px;border-radius:50%;background:var(--grn-l);box-shadow:0 0 0 4px color-mix(in srgb,var(--grn-l) 20%,transparent)}
+.dh-index{list-style:none;margin-top:clamp(32px,4.5vw,56px);border-top:1px solid var(--hair)}
+.dh-index a{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:baseline;padding:15px 4px;border-bottom:1px solid var(--hair);text-decoration:none;transition:background .25s,padding .25s}
+.dh-index .n{font-family:var(--mono);font-size:12px;color:var(--faint);position:relative}
+.dh-index .n::after{content:"";position:absolute;left:-12px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--c,#999);opacity:0;transform:scale(.4);transition:.5s}
+.dh-index li.lit .n::after{opacity:1;transform:none}.dh-index li.lit .n{color:var(--ink)}
+.dh-index .t{font-size:17px;font-weight:600;letter-spacing:-.015em}
+.dh-index .t em{font-style:normal;font-weight:400;color:var(--mid);margin-left:6px}
+.dh-index .m{font-family:var(--mono);font-size:11.5px;color:var(--faint);white-space:nowrap}
+.dh-index .m::after{content:" →";opacity:0;transition:opacity .25s}
+.dh-index a:hover,.dh-index a:focus-visible{background:color-mix(in srgb,var(--ink) 4%,transparent);padding-left:10px}
+.dh-index a:hover .m::after,.dh-index a:focus-visible .m::after{opacity:1}
+.dh-frame{position:relative;border-radius:28px;overflow:hidden;background:#9cc3e3;isolation:isolate}
+.dh-frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.dh-frame::before{content:"";position:absolute;left:0;right:0;top:0;height:30%;z-index:1;background:linear-gradient(rgba(18,44,72,.34),rgba(18,44,72,0));pointer-events:none}
+.dh-frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(rgba(20,40,20,0),rgba(20,40,20,.28));pointer-events:none}
+.dh-peek{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .45s;pointer-events:none;background:#0d0f0c}
+.dh-peek img,.dh-peek video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.dh-peek .bgi{object-fit:cover;filter:blur(28px) saturate(1.1);transform:scale(1.25);opacity:.85}
+.dh-peek.on{opacity:1}
+.dh-ov{position:absolute;inset:0;z-index:3;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:18px;transition:opacity .3s}
+.dh-frame.dh-peeking .dh-ov{opacity:0}
+.dh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:6px 8px}
+.dh-wish{color:#fff;font-size:15px}
+.dh-wish img{display:block;width:clamp(220px,24vw,340px);height:auto;filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 2px 12px rgba(20,50,80,.45))}
+.dh-wish small{display:block;margin-top:6px;font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;opacity:.92;text-shadow:0 1px 10px rgba(20,50,80,.35)}
+.dh-count{font-family:var(--mono);font-size:11.5px;color:#fff;letter-spacing:.03em;text-shadow:0 1px 10px rgba(20,50,80,.35);white-space:nowrap;padding-top:4px}
+.dh-acts{display:flex;gap:6px;flex-wrap:wrap;pointer-events:auto}
+.dh-acts button{font:500 13px/1.1 var(--sans);min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(18,28,18,.26);color:#fff;cursor:pointer;
+  position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.dh-acts button:hover{background:rgba(18,28,18,.4)}
+.dh-acts button[aria-pressed=true]{background:#fff;color:#111}
+.dh-acts button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.dh-acts .lv{position:absolute;left:0;bottom:0;height:3px;width:0;background:#d99a3c}
+.dh-note{font-size:12.5px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4);min-height:18px;margin-top:6px}
+@media (prefers-reduced-motion:no-preference){
+  .dh-lead>*{animation:dhup .9s cubic-bezier(.2,.8,.2,1) both}
+  .dh-lead>:nth-child(2){animation-delay:.06s}.dh-lead>:nth-child(3){animation-delay:.14s}.dh-lead>:nth-child(4){animation-delay:.22s}.dh-lead>:nth-child(5){animation-delay:.3s}
+  .dh-frame{animation:dhreveal 1.2s cubic-bezier(.2,.8,.2,1) .1s both}
+  .dh-wish img{animation:dhwrite 2.2s cubic-bezier(.45,.05,.3,1) .9s both}
+}
+@keyframes dhup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes dhreveal{from{clip-path:inset(8% 0 8% 12% round 28px);opacity:.4}to{clip-path:inset(0 0 0 0 round 28px);opacity:1}}
+@keyframes dhwrite{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (max-width:900px){.dh{grid-template-columns:1fr;height:auto;max-height:none;min-height:0;gap:24px;padding:28px var(--gut)}.dh-lead{max-width:none}.dh-frame{height:68svh;max-height:620px}}
+@media (max-width:420px){.dh-index .t em{display:block;margin:2px 0 0}}
 </style>
 
 <a class="skip" href="#work">Skip to work</a>
@@ -259,18 +314,34 @@ canvas.bugs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
   </div>
 </nav>
 
-<header class="hero wrap" id="top">
-  <h1><span><i>Jeshmi</i></span></h1>
-  <div class="intro">
-    <p class="pov">I design the decision, not the dashboard — B2B SaaS and AI products where somebody has to make a call with messy data.</p>
+<header class="dh" id="top">
+  <div class="dh-lead">
+    <span class="dh-meta">Product designer · Bengaluru</span>
+    <h1>Jeshmi</h1>
+    <p class="dh-pov"><b>I design the decision, not the dashboard.</b> B2B SaaS and AI products where somebody has to make a call with messy data.</p>
+    <span class="dh-open"><i></i>Open to product design roles · can join immediately</span>
+    <ol class="dh-index" aria-label="Case studies">
+      <li><a href="rp.html" data-k="0"><span class="n">01</span><span class="t">RetailPilot <em>a decision inbox for retail stock</em></span><span class="m">Shipped · 2026</span></a></li>
+      <li><a href="trip.html" data-k="1"><span class="n">02</span><span class="t">Trip Confidence <em>can I make this trip?</em></span><span class="m">Concept · EV</span></a></li>
+      <li><a href="toing.html" data-k="2"><span class="n">03</span><span class="t">Toing <em>order together, settle up</em></span><span class="m">Proposal · Fintech</span></a></li>
+    </ol>
   </div>
-  <span class="open"><i></i>Open to product design roles — can join immediately</span>
+  <section class="dh-frame" aria-label="A dandelion you can blow on">
+    <canvas id="dh-c" role="img" aria-label="A dandelion clock in a sunny meadow; its seeds drift away when you blow on it"></canvas>
+    <div class="dh-peek" id="dh-peek" aria-hidden="true"><img class="bgi" alt=""><img class="fg" alt=""><video muted loop playsinline preload="none"></video></div>
+    <div class="dh-ov">
+      <div class="dh-top"><p class="dh-wish" id="dh-wish"><img src="img/dandelion/wish.webp?v=1226" alt="Make a wish" width="874" height="163"><small>Blow on it, or hold B · three seeds are my work</small></p><span class="dh-count" id="dh-count">96 seeds</span></div>
+      <div>
+        <div class="dh-acts">
+          <button type="button" id="dh-mic" aria-pressed="false">Use mic<span class="lv" id="dh-lv"></span></button>
+          <button type="button" id="dh-gst">Hold to blow</button>
+          <button type="button" id="dh-snd" aria-pressed="false">Sound</button>
+        </div>
+        <div class="dh-note" id="dh-note"></div>
+      </div>
+    </div>
+  </section>
 </header>
-<div class="field">
-  <canvas id="fieldC" tabindex="0" role="img" aria-label="A seeded pixel wildflower field. Click or press enter to regrow it."></canvas>
-  <canvas class="bugs" id="bugH" aria-hidden="true"></canvas>
-  <span class="fcap">Move across it — your cursor is the wind · click to regrow</span>
-</div>
 
 <section id="work" class="wrap">
   <div class="sh rv"><h2>Selected work</h2><span class="lbl">One shipped · two concepts</span></div>
@@ -278,7 +349,7 @@ canvas.bugs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
   <a class="wk rv" href="rp.html">
     <span class="tags"><span class="liv">● Shipped &amp; live</span><span>· AI, B2B SaaS</span><span>· Web app</span><span>· Designed &amp; built</span></span>
     <h3>RetailPilot — a decision inbox for retail stock</h3>
-    <p class="out">Operations managers were piecing one reorder together across a spreadsheet, phone calls and the ERP, and still could not say whether it was the right call. I turned every stock problem into a single card and took that decision from <b>30 minutes to 3</b>. Then I built it and put it in front of real people.</p>
+    <p class="out">Operations managers were piecing one reorder together across a spreadsheet, phone calls and the ERP, and still could not say whether it was the right call. Managers at 10 marts told me one reorder takes them about 30 minutes. I turned every stock problem into a single card, designed to bring that down to <b>about 3</b>. Then I built it and put it in front of real people.</p>
     <span class="media">
       <img src="img/cover-rp-motion-poster.webp?v=1226" srcset="img/cover-rp-motion-poster-800.webp?v=1226 800w, img/cover-rp-motion-poster.webp?v=1226 1600w" sizes="(max-width:880px) 92vw, 780px" alt="RetailPilot decision inbox" loading="lazy" width="1600" height="1100">
       <video data-vid data-src="img/cover-rp-motion.mp4?v=1226" data-src-m="img/cover-rp-motion-m.mp4?v=1226" muted loop playsinline preload="none" aria-hidden="true"></video>
@@ -751,7 +822,7 @@ function alpine(cv,o){
 })();
 
 /* the hero opens on a strip of meadow; the page closes on the whole valley */
-const fieldM=scenery(document.getElementById('fieldC'),{seed:77,px:5});
+const fieldEl=document.getElementById('fieldC'), fieldM=fieldEl?scenery(fieldEl,{seed:77,px:5}):null;
 const sceneC=document.getElementById('sceneC');
 const valley=alpine(sceneC,{seed:412,px:innerWidth<620?3:4});
 new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){valley.start();ob.disconnect()}}),{threshold:.12})
@@ -915,7 +986,7 @@ function critters(cv,o){
   }),{threshold:0}).observe(cv);
   return {start};
 }
-critters(document.getElementById('bugH'),{px:5});
+if(document.getElementById('bugH'))critters(document.getElementById('bugH'),{px:5});
 critters(document.getElementById('bugV'),{px:6,ground:true});
 
 /* copy email */
@@ -938,4 +1009,145 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',e
       if(e.isIntersecting){warm();ob.disconnect()}})},{threshold:.4}).observe(card);
   } else { addEventListener('load',warm); }
 })();
+</script>
+<script>
+const IMG={head:'img/dandelion/head.webp?v=1226',stem:'img/dandelion/stem.webp?v=1226',seed:'img/dandelion/seed.webp?v=1226',bg:'img/dandelion/bg.webp?v=1226'};
+{
+const $=id=>document.getElementById(id);
+const hero=document.querySelector('.dh-frame'), cv=$('dh-c'), ctx=cv.getContext('2d');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ACC=['#2b59ff','#9cb81c','#1e8a3a'];
+const COV=['rp','ola','toing'], VER=['1226','1226b','1226'], peek=$('dh-peek'), pimg=peek.querySelector('.fg'), pbg=peek.querySelector('.bgi'), pvid=peek.querySelector('video');
+document.querySelectorAll('.dh-index a').forEach(a=>{const k=+a.dataset.k; a.parentElement.style.setProperty('--c',ACC[k]);
+  const show=()=>{if(!matchMedia('(hover:hover)').matches)return;pimg.src=pbg.src=`img/cover-${COV[k]}-motion-poster-800.webp?v=${VER[k]}`;peek.classList.add('on');hero.classList.add('dh-peeking');
+    if(!RM){pvid.src=`img/cover-${COV[k]}-motion-m.mp4?v=${VER[k]}`;pvid.play().catch(()=>{})}};
+  const hide=()=>{peek.classList.remove('on');hero.classList.remove('dh-peeking');pvid.pause()};
+  a.addEventListener('mouseenter',show);a.addEventListener('mouseleave',hide);a.addEventListener('focus',show);a.addEventListener('blur',hide)});
+const im={};let loaded=0;
+for(const k in IMG){im[k]=new Image();im[k].onload=()=>{if(++loaded===4)start()};im[k].src=IMG[k]}
+const HEAD={size:640,c:320,r:296}, STEM={w:148,h:1100,rx:81,ry:48}, SEED={w:168,h:260,px:84,py:34};
+let W,H,dpr,layer,lc,seeds=[],free=[],bx,by,SL,R,sk,hk,bend=0,bendV=0,gust=0,keyGust=false,btnGust=false,micG=0,released=0,nextSpecial=0,specials=0,t=0,fade=1,blob,led=false,visible=true;
+const ptr={x:-999,y:-999,vx:0,vy:0,in:false};
+
+function build(){
+  dpr=Math.min(2,devicePixelRatio||1); W=hero.clientWidth; H=hero.clientHeight;
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  const wide=W>760;
+  R=Math.min(wide?170:125,Math.min(W,H)*(wide?.17:.24));
+  SL=H*(wide?.6:.58); bx=W*(wide?.6:.5); by=H+20;
+  sk=(SL+R*.1)/(STEM.h-STEM.ry); hk=R/HEAD.r;
+  layer=document.createElement('canvas'); layer.width=layer.height=HEAD.size; lc=layer.getContext('2d'); lc.drawImage(im.head,0,0);
+  lc.globalCompositeOperation='destination-out';
+  const sg=lc.createLinearGradient(0,HEAD.c+20,0,HEAD.c+70); sg.addColorStop(0,'rgba(0,0,0,0)'); sg.addColorStop(1,'rgba(0,0,0,1)');
+  lc.fillStyle=sg; lc.fillRect(HEAD.c-10,HEAD.c+20,22,HEAD.size); lc.globalCompositeOperation='source-over';
+  blob=document.createElement('canvas'); blob.width=blob.height=64; const bg=blob.getContext('2d'), g=bg.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,'rgba(0,0,0,1)'); g.addColorStop(.55,'rgba(0,0,0,.6)'); g.addColorStop(1,'rgba(0,0,0,0)'); bg.fillStyle=g; bg.fillRect(0,0,64,64);
+  seeds=[]; free=[]; released=0; specials=0; nextSpecial=0; fade=1; led=false; $('dh-count').textContent='96 seeds';
+  const N=96, GA=Math.PI*(3-Math.sqrt(5));
+  for(let i=0;i<N;i++)seeds.push({a:(i*GA)%(Math.PI*2),on:true,sp:-1});
+  const cand=seeds.filter(s=>Math.cos(s.a)>.2&&Math.sin(s.a)<-.1);
+  [0,1,2].forEach(k=>{const s=cand[Math.floor((k+.5)/3*cand.length)];if(s)s.sp=k});
+}
+function head(){return[bx+Math.sin(bend)*SL, by-Math.cos(bend)*SL]}
+function release(s,kick){
+  s.on=false; released++; {const n=seeds.length-released; $('dh-count').textContent=n?n+(n===1?' seed':' seeds'):'all wishes sent';}
+  lc.globalCompositeOperation='destination-out';
+  for(let j=0;j<7;j++){const rr=HEAD.r*(.26+j*.13+Math.random()*.08), aj=s.a+(Math.random()-.5)*.25, x=HEAD.c+Math.cos(aj)*rr, y=HEAD.c+Math.sin(aj)*rr, sz=34+j*9+Math.random()*16;
+    lc.globalAlpha=.3+Math.random()*.2; lc.drawImage(blob,x-sz/2,y-sz/2,sz,sz)}
+  lc.globalAlpha=1; lc.globalCompositeOperation='source-over';
+  const[hx,hy]=head(), a=s.a+bend;
+  free.push({x:hx+Math.cos(a)*R*.78,y:hy+Math.sin(a)*R*.78,vx:Math.cos(a)*.5+kick*(1.2+Math.random()*1.3),vy:Math.sin(a)*.4-.25-Math.random()*.4,
+    rot:a+Math.PI/2,vr:0,sc:.78+Math.random()*.3,sp:s.sp,ph:Math.random()*6,t:0,life:1,al:.82+Math.random()*.18});
+  if(s.sp>=0){specials++; if(specials===3)setTimeout(lead,1800)}
+  puff();
+}
+// the three seeds lead the visitor down to the work
+function lead(){
+  if(led)return; led=true;
+  [0,1,2].forEach(k=>setTimeout(()=>{const li=document.querySelectorAll('.dh-index li')[k];li.classList.add('lit');chime(k+1)},300+k*450));
+}
+function step(){
+  t+=1/60;
+  const gt=Math.max(keyGust||btnGust?.9:0,micG); gust+=(gt-gust)*(gt>gust?.1:.03);
+  const sp=Math.hypot(ptr.vx,ptr.vy);
+  bendV+=(((RM?0:Math.sin(t*.6)*.012)+gust*.07)-bend)*.035; bendV*=.9; bend+=bendV;
+  const[hx,hy]=head(), unlocked=released>seeds.length*.33;
+  for(const s of seeds){if(!s.on)continue;
+    const facing=.35+.65*Math.max(0,Math.cos(s.a));
+    if(gust>.18&&Math.random()<(gust-.15)*.012*facing&&(s.sp<0||unlocked))release(s,gust);
+    if(ptr.in&&sp>6){const a=s.a+bend,tx=hx+Math.cos(a)*R*.8, ty=hy+Math.sin(a)*R*.8;
+      if(Math.hypot(tx-ptr.x,ty-ptr.y)<R*.35&&Math.random()<.25&&(s.sp<0||unlocked))release(s,Math.sign(ptr.vx||1)*Math.min(1.2,sp*.04))}}
+  if(unlocked&&t>nextSpecial){const s=seeds.find(q=>q.on&&q.sp>=0);if(s){release(s,.5);nextSpecial=t+.9}}
+  if(released>seeds.length*.66)fade=Math.max(0,fade-.012);
+  for(const f of free){f.t+=1/60;f.ph+=.025;
+    // coloured seeds sink gently towards the bottom edge, pointing to the work below
+    if(f.sp>=0){f.vx+=.004+gust*.03+Math.sin(f.ph*1.7)*.02; f.vy+=.012+Math.cos(f.ph)*.01}
+    else{f.vx+=.01+gust*.08+Math.sin(f.ph+f.y*.01)*.018; f.vy+=-.006+Math.cos(f.ph*1.3)*.014}
+    f.vx*=.985; f.vy*=.985; f.x+=f.vx; f.y+=f.vy;
+    if(f.x>W+150||f.y<-150||f.x<-150||f.y>H+60)f.life=0;
+    const target=Math.sin(f.ph)*.18+f.vx*.05; f.vr+=(target-f.rot)*.012; f.vr*=.92; f.rot+=f.vr}
+  free=free.filter(f=>f.life>0);
+  ptr.vx*=.6; ptr.vy*=.6; sound();
+}
+function cover(img){const s=Math.max(W/img.width,H/img.height),w=img.width*s,h=img.height*s;ctx.drawImage(img,(W-w)/2,(H-h)*.75,w,h)}
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0); cover(im.bg);
+  const[hx,hy]=head();
+  const sh=ctx.createRadialGradient(hx,hy,R*.3,hx,hy,R*1.6); sh.addColorStop(0,`rgba(40,60,80,${.05*fade})`); sh.addColorStop(1,'rgba(40,60,80,0)');
+  ctx.fillStyle=sh; ctx.beginPath(); ctx.arc(hx,hy,R*1.6,0,Math.PI*2); ctx.fill();
+  ctx.save(); ctx.translate(bx,by); ctx.rotate(bend); ctx.drawImage(im.stem,-STEM.rx*sk,-SL-STEM.ry*sk,STEM.w*sk,STEM.h*sk); ctx.restore();
+  if(fade>0){ctx.save(); ctx.translate(hx,hy); ctx.rotate(bend*.6); ctx.globalAlpha=fade;
+    ctx.rotate(RM?0:Math.sin(t*1.4)*.01*(1+gust*3)); ctx.drawImage(layer,-HEAD.c*hk,-HEAD.c*hk,HEAD.size*hk,HEAD.size*hk); ctx.restore()}
+  for(const s of seeds)if(s.on&&s.sp>=0){const a=s.a+bend,x=hx+Math.cos(a)*R*.55,y=hy+Math.sin(a)*R*.55;
+    ctx.fillStyle=ACC[s.sp]; ctx.globalAlpha=.9; ctx.beginPath(); ctx.arc(x,y,3.2,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1}
+  const ss=R*.92/SEED.h;
+  for(const f of free){ctx.save(); ctx.translate(f.x,f.y); ctx.rotate(f.rot); const k=ss*f.sc; ctx.scale(k,k); ctx.globalAlpha=f.al;
+    ctx.drawImage(im.seed,-SEED.px,-SEED.py,SEED.w,SEED.h);
+    if(f.sp>=0){ctx.globalAlpha=1;ctx.fillStyle=ACC[f.sp];ctx.beginPath();ctx.arc(0,SEED.h-SEED.py-22,4/k,0,Math.PI*2);ctx.fill()}
+    ctx.restore()}
+}
+// sound
+let actx=null,soundOn=false,windG=null,lastPuff=0;
+function audio(){if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;actx=new A()}if(actx.state==='suspended')actx.resume();return actx}
+function startSound(){const a=audio();if(!a)return false;if(windG)return true;
+  const nb=a.createBuffer(1,a.sampleRate*2,a.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const src=a.createBufferSource();src.buffer=nb;src.loop=true;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=600;f.Q.value=.5;
+  windG=a.createGain();windG.gain.value=0;src.connect(f);f.connect(windG);windG.connect(a.destination);src.start();return true}
+function sound(){if(soundOn&&windG)windG.gain.setTargetAtTime(visible?.006+gust*.28:0,actx.currentTime,.12)}
+function puff(){if(!soundOn||!actx)return;const n=actx.currentTime;if(n-lastPuff<.07)return;lastPuff=n;
+  const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.setValueAtTime(1500+Math.random()*800,n);o.frequency.exponentialRampToValueAtTime(800,n+.06);
+  g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.01,n+.004);g.gain.exponentialRampToValueAtTime(.0001,n+.07);o.connect(g);g.connect(actx.destination);o.start(n);o.stop(n+.08)}
+function chime(k){if(!soundOn||!actx)return;const f=[659.25,783.99,1046.5][k-1]||880,n=actx.currentTime;
+  const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.05,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+1.6);
+  o.connect(g);g.connect(actx.destination);o.start(n);o.stop(n+1.7)}
+$('dh-snd').onclick=()=>{soundOn=!soundOn;if(soundOn&&!startSound()){soundOn=false;$('dh-note').textContent='Sound isn’t available in this browser.'}
+  $('dh-snd').setAttribute('aria-pressed',soundOn);$('dh-snd').textContent='Sound';if(!soundOn&&windG)windG.gain.value=0};
+let mic=null,an=null,md=null;
+$('dh-mic').onclick=async()=>{
+  if(mic){mic.getTracks().forEach(x=>x.stop());mic=null;an=null;micG=0;$('dh-mic').setAttribute('aria-pressed','false');$('dh-mic').firstChild.nodeValue='Use mic';$('dh-lv').style.width='0';$('dh-note').textContent='';return}
+  try{mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+  catch(e){mic=null;$('dh-note').textContent='The microphone isn’t available here. Hold B, or press and hold “Hold to blow”.';return}
+  const a=audio(),src=a.createMediaStreamSource(mic);an=a.createAnalyser();an.fftSize=1024;md=new Float32Array(an.fftSize);src.connect(an);
+  $('dh-mic').setAttribute('aria-pressed','true');$('dh-mic').firstChild.nodeValue='Listening';$('dh-note').textContent='Blow towards your screen, like a dandelion. Tap again to stop.'};
+function listen(){if(!an)return;an.getFloatTimeDomainData(md);let s=0;for(let i=0;i<md.length;i++)s+=md[i]*md[i];
+  micG=Math.min(1,Math.max(0,(Math.sqrt(s/md.length)-.018)/.11));$('dh-lv').style.width=Math.round(micG*100)+'%'}
+const gb=$('dh-gst');
+gb.addEventListener('pointerdown',e=>{btnGust=true;try{gb.setPointerCapture(e.pointerId)}catch(_){}});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>gb.addEventListener(ev,()=>btnGust=false));
+gb.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();btnGust=true}});gb.addEventListener('keyup',()=>btnGust=false);
+const loc=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointermove',e=>{const[x,y]=loc(e);if(ptr.in){ptr.vx=ptr.vx*.4+(x-ptr.x)*.6;ptr.vy=ptr.vy*.4+(y-ptr.y)*.6}ptr.x=x;ptr.y=y;ptr.in=true});
+cv.addEventListener('pointerleave',()=>{ptr.in=false});
+cv.addEventListener('pointerdown',e=>{const[x,y]=loc(e);ptr.x=x;ptr.y=y;ptr.in=true;const[hx,hy]=head();
+  if(Math.hypot(x-hx,y-hy)<R*1.2){let n=0;for(const s of seeds){if(n>=7)break;if(s.on&&s.sp<0&&Math.cos(s.a)>-.2&&Math.random()<.3){release(s,.6);n++}}}});
+addEventListener('keydown',e=>{if(e.repeat||e.target.closest('input,textarea'))return;if((e.key==='b'||e.key==='B')&&visible)keyGust=true;});
+addEventListener('keyup',e=>{if(e.key==='b'||e.key==='B')keyGust=false});
+addEventListener('blur',()=>{keyGust=false;btnGust=false});
+let rt,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw&&released)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(build,150)});
+// pause the dandelion when it's scrolled away
+new IntersectionObserver(([en])=>{visible=en.isIntersecting},{threshold:0}).observe(hero);
+function loop(){if(visible){listen();step();draw()}requestAnimationFrame(loop)}
+function start(){build();window.__dh={get led(){return led},setKey:v=>keyGust=v};requestAnimationFrame(loop)}
+}
+
 </script>
