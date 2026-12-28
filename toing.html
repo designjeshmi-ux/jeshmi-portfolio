@@ -20,7 +20,14 @@
 .tbl{width:100%;border-collapse:collapse;font-size:15.5px}.tbl th{text-align:left;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:12px 14px;border-bottom:2px solid var(--ink)}.tbl td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top}.tbl td:first-child{font-weight:700}.tbl td:last-child{color:var(--tint-ink);font-weight:700}
 .chips2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.chips2 span{padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14.5px}.chips2 i{color:var(--muted);font-style:normal}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.btns a{padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}.btns a.p{background:var(--ink);color:#fff}
-.made{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:13.5px}.made img{width:22px;height:22px;border-radius:6px}</style></head>
+.made{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:13.5px}.made img{width:22px;height:22px;border-radius:6px}@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .3s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .6s cubic-bezier(.2,.8,.2,1) both}
+::view-transition-group(cs-media){animation-duration:.65s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@keyframes vt-out{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+</style></head>
 <body><header class="top"><div class="wrap"><a href="./#work" aria-label="Back to Jeshmi's portfolio">← Jeshmi</a><span class="crumb">Case file 03 · <b>Toing</b></span><a href="rp.html">Next: RetailPilot →</a></div><i class="progress" aria-hidden="true"></i></header><main class="k">
 <section class="k-hero"><div class="w">
   <p class="eye rv"><b>Case file 03</b> · Consumer · Fintech · Feature proposal</p>

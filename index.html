@@ -471,6 +471,25 @@ body{counter-reset:sec}
   background:var(--ci,var(--ink));color:var(--cb,var(--bg));transition:transform .3s cubic-bezier(.16,1,.3,1)}
 .proof:hover{transform:translateY(-2px)}.proof:focus-visible{outline:3px solid #2b59ff;outline-offset:2px}
 @media (max-width:520px){.ledger div{grid-template-columns:1fr;gap:2px}}
+
+/* award pass: continuity, hover verbs, wayfinding */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .3s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .6s cubic-bezier(.2,.8,.2,1) both}
+::view-transition-group(cs-media){animation-duration:.65s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@keyframes vt-out{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+.nav a.l{position:relative}
+.nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.nav a.l:hover::after,.nav a.l[aria-current="true"]::after{transform:scaleX(1);transform-origin:left}
+.nav a.l[aria-current="true"]{color:var(--ink)}
+.ar{display:inline-block;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+a:hover .ar,a:focus-visible .ar,.wk:hover .more .ar{transform:translateX(6px)}
+.end h2 a{color:inherit;border-bottom:0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em;text-decoration-color:#A8D78E;transition:text-decoration-thickness .3s,text-underline-offset .3s}
+.end h2 a:hover,.end h2 a:focus-visible{text-decoration-thickness:4px;text-underline-offset:.2em}
+.lede,.dh-pov,h1,h2,h3{text-wrap:balance}
+@media (prefers-reduced-motion:reduce){.ar,.nav a.l::after{transition:none}}
 </style>
 
 <a class="skip" href="#work">Skip to work</a>
@@ -486,6 +505,7 @@ body{counter-reset:sec}
   </div>
 </nav>
 
+<main id="main">
 <header class="dh" id="top">
   <div class="dh-lead">
     <span class="dh-meta">Product designer · Bengaluru</span>
@@ -527,7 +547,7 @@ body{counter-reset:sec}
     <h3><a class="wk-a" href="rp.html">RetailPilot — a decision inbox for retail stock</a></h3>
     <p class="out">Managers at 10 marts told me one reorder takes them about 30 minutes across a spreadsheet, phone calls and the ERP. I turned every stock problem into a single card, designed to bring that down to <b>about 3</b>, then built it and put it in front of real people.</p>
     <dl class="ledger"><div><dt>The call</dt><dd>One card per stock problem, with the action on it, instead of a dashboard.</dd></div><div><dt>What failed first</dt><dd>An alert feed and a dashboard. In tests with managers, nothing came first, and today’s action sat below the fold.</dd></div></dl>
-    <span class="wk-acts"><span class="more" aria-hidden="true">Read the case study →</span><a class="proof" href="https://retailpilot-tau.vercel.app/demo" target="_blank" rel="noopener">Try the live product ↗</a></span>
+    <span class="wk-acts"><span class="more" aria-hidden="true">Read the case study <span class="ar" aria-hidden="true">→</span></span><a class="proof" href="https://retailpilot-tau.vercel.app/demo" target="_blank" rel="noopener">Try the live product ↗</a></span>
     </span>
   </article>
 
@@ -541,7 +561,7 @@ body{counter-reset:sec}
     <h3><a class="wk-a" href="trip.html">Trip Confidence — can I make this trip?</a></h3>
     <p class="out">EV riders don't want a battery percentage, they want a yes or a no. A trip check that weighs distance, terrain, traffic and riding style, and answers with <b>one verdict and one action</b>.</p>
     <dl class="ledger"><div><dt>The call</dt><dd>Answer with a verdict riders can verify, not more data.</dd></div><div><dt>What failed first</dt><dd>My first version still answered with data: a map and three equal numbers.</dd></div></dl>
-    <span class="wk-acts"><span class="more" aria-hidden="true">Read the case study →</span></span>
+    <span class="wk-acts"><span class="more" aria-hidden="true">Read the case study <span class="ar" aria-hidden="true">→</span></span></span>
     </span>
   </article>
 
@@ -555,7 +575,7 @@ body{counter-reset:sec}
     <h3><a class="wk-a" href="toing.html">Toing — order together, settle up automatically</a></h3>
     <p class="out">Group food orders fall apart in the group chat: who wants what, who paid, who owes. A shared basket that lets friends <b>decide, order and split the bill in one flow</b>, so nobody chases anyone for money afterwards.</p>
     <dl class="ledger"><div><dt>The trade-off</dt><dd>A 30-second group setup with a join deadline, to save minutes of menu scanning and chat later.</dd></div></dl>
-    <span class="wk-acts"><span class="more" aria-hidden="true">Read the case study →</span><a class="proof" href="toing-checkout.html" target="_blank" rel="noopener">Try the checkout prototype ↗</a></span>
+    <span class="wk-acts"><span class="more" aria-hidden="true">Read the case study <span class="ar" aria-hidden="true">→</span></span><a class="proof" href="toing-checkout.html" target="_blank" rel="noopener">Try the checkout prototype ↗</a></span>
     </span>
   </article>
 
@@ -571,7 +591,7 @@ body{counter-reset:sec}
     <p class="out">Users of an edtech product were dropping off before finishing key tasks. Research showed it was a wayfinding problem, not missing content. I restructured the information architecture and navigation around task priority, and task completion rose <b>27%</b>.</p>
     <dl class="ledger"><div><dt>The call</dt><dd>Treat the drop-off as a wayfinding problem, not missing content.</dd></div></dl>
     <dl class="nda-facts"><div><dt>Team</dt><dd>PM, 2 engineers, me</dd></div><div><dt>My part</dt><dd>Research, IA, navigation, testing</dd></div></dl>
-    <span class="more">Screens are under NDA. Ask me for a walkthrough →</span>
+    <span class="more">Screens are under NDA. Ask me for a walkthrough <span class="ar" aria-hidden="true">→</span></span>
     </span>
   </article>
 </section>
@@ -641,8 +661,9 @@ body{counter-reset:sec}
   </div>
 </section>
 
+</main>
 <footer class="end wrap" id="contact">
-  <h2>Let's ship something. <a href="mailto:design.jeshmi@gmail.com?subject=Hello%20Jeshmi">Say hello →</a></h2>
+  <h2>Let's ship something. <a href="mailto:design.jeshmi@gmail.com?subject=Hello%20Jeshmi">Say hello <span class="ar" aria-hidden="true">→</span></a></h2>
   <p class="sub">Open to product design roles on B2B SaaS and AI, in Bengaluru or remote. I can join immediately.</p>
   <dl class="det">
     <div><dt>Email</dt><dd><a href="mailto:design.jeshmi@gmail.com">design.jeshmi@gmail.com</a><button class="cp" type="button" data-copy="design.jeshmi@gmail.com"><span data-copy-label>Copy</span></button></dd></div>
@@ -1354,4 +1375,15 @@ try{navigator.permissions.query({name:'microphone'}).then(p=>{if(p.state==='gran
 </script>
 <script>
 (()=>{const j=document.querySelector('.jr');if(!j)return;new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){j.classList.add('drawn');o.disconnect()}}),{threshold:.25}).observe(j)})();
+</script><script>
+(()=>{const links=[...document.querySelectorAll('.nav a.l')];const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{const a=map.get(e.target.id);if(!a)return;if(e.isIntersecting){links.forEach(x=>x.removeAttribute('aria-current'));a.setAttribute('aria-current','true')}else if(a.getAttribute('aria-current')){a.removeAttribute('aria-current')}}),{rootMargin:'-45% 0px -50% 0px'});
+map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el)});
+const cs={'rp.html':0,'trip.html':1};const media=()=>document.querySelectorAll('#work .media');
+const key=u=>Object.keys(cs).find(k=>(u||'').split('#')[0].split('?')[0].endsWith(k));
+document.addEventListener('click',e=>{const a=e.target.closest('#work a[href]');if(!a)return;const k=key(a.getAttribute('href'));if(k===undefined)return;const m=media()[cs[k]];if(m)m.style.viewTransitionName='cs-media'});
+window.addEventListener('pagereveal',e=>{if(!e.viewTransition)return;let from='';try{from=navigation.activation.from.url}catch(_){}const k=key(from);if(k===undefined)return;const m=media()[cs[k]];if(!m)return;m.style.viewTransitionName='cs-media';e.viewTransition.finished.finally(()=>{m.style.viewTransitionName=''})});
+window.addEventListener('pageshow',()=>media().forEach(m=>m.style.viewTransitionName=''));
+})();
 </script>
+
