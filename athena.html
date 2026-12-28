@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disagreeing with Athena — concept by Jeshmi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E9EDF1; --surface:#FFFFFF; --sunk:#F4F6F8;
+  --ink:#10233A; --mid:#4E6074; --faint:#7D8B9A; --hair:#D8DEE5;
+  --amber:#C98512; --amber-bg:#FFF4DE; --amber-line:#EBC27A;
+  --green:#1F7A55; --green-bg:#E3F2EA;
+  --blue:#2F45D3; --blue-bg:#ECEFFD;
+  --r-lg:14px; --r:9px; --r-sm:6px;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-family:var(--sans);color:var(--ink);background:var(--bg);font-feature-settings:"tnum" 1}
+body{min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+
+/* demo switch, outside the product */
+.demo{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 24px;background:var(--ink);color:#C9D3DE;font-size:13px}
+.demo b{color:#fff;font-weight:600}
+.seg{display:flex;background:#22374F;border-radius:8px;padding:3px}
+.seg button{padding:5px 12px;border-radius:6px;color:#C9D3DE;font-size:13px;font-weight:500}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+
+.app{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 44px)}
+.side{background:var(--surface);border-right:1px solid var(--hair);padding:22px 14px}
+.brand{font-weight:700;font-size:15px;padding:0 10px 22px}
+.nav a{display:flex;justify-content:space-between;padding:9px 10px;border-radius:8px;color:var(--mid);text-decoration:none;font-size:14px}
+.nav a.on{background:var(--sunk);color:var(--ink);font-weight:600}
+.nav .n{color:var(--faint);font-size:13px}
+
+main{padding:22px 32px 32px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.back{font-size:13px;color:var(--mid);text-decoration:none}
+h1{font-size:26px;line-height:1.2;letter-spacing:-.01em;margin:6px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:500;color:var(--mid);border:1px solid var(--hair);border-radius:var(--r-sm);padding:3px 8px;background:var(--surface)}
+.meta{font-size:13px;color:var(--faint)}
+.who{font-size:13px;color:var(--mid);display:flex;align-items:center;gap:12px}
+.btn{border:1px solid var(--hair);background:var(--surface);border-radius:var(--r);padding:9px 14px;font-size:14px;font-weight:600}
+
+/* check-first bar */
+.check{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:var(--r);padding:13px 16px;color:#6B4708;text-align:left;width:100%}
+.check strong{font-weight:600}
+.check .why{font-size:13px}
+.check:hover{border-color:var(--amber)}
+
+.cols{display:grid;grid-template-columns:1fr 1fr 1.08fr;gap:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r-lg);padding:20px;display:flex;flex-direction:column;gap:14px}
+.card h2{font-size:16px;font-weight:600;display:flex;align-items:center;gap:10px}
+.step{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;flex:none}
+.sub{font-size:13px;color:var(--mid);line-height:1.5}
+
+.verdict{background:var(--sunk);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.vrow{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mid)}
+.pill{font-size:12px;font-weight:700;padding:2px 9px;border-radius:var(--r-sm);background:var(--green-bg);color:var(--green)}
+.quote{font-size:15px;font-weight:500;line-height:1.45}
+.ev{list-style:none;display:flex;flex-direction:column}
+.ev li{display:grid;grid-template-columns:18px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--sunk)}
+.ev .src{font-size:12px;color:var(--faint)}
+.ev .v{font-size:14px;line-height:1.4}
+.ok{color:var(--green);font-weight:700}
+.warn{color:var(--amber);font-weight:700}
+.link{color:var(--blue);font-size:13px;font-weight:600;text-decoration:none;align-self:flex-start}
+
+.conf{display:flex;flex-direction:column;gap:8px;border-radius:var(--r);transition:background .4s}
+.conf.flash{background:var(--amber-bg);box-shadow:0 0 0 8px var(--amber-bg)}
+.conf h3{font-size:13px;font-weight:600}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.pair::after{content:"≠";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:var(--amber);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;border:2px solid #fff}
+.fact{border:1.5px solid var(--amber-line);border-radius:var(--r);padding:11px 13px}
+.fact small{display:block;font-size:12px;color:var(--faint);margin-bottom:3px}
+.fact span{font-size:14px;font-weight:600;line-height:1.35}
+.rule{height:1px;background:var(--hair)}
+
+/* decision */
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.choice{border:1px solid var(--hair);border-radius:var(--r);padding:10px 6px;font-size:14px;font-weight:600;background:var(--surface)}
+.choice[aria-pressed=true]{border-color:var(--blue);background:var(--blue-bg);color:var(--blue)}
+.ask{font-size:14px;font-weight:500;line-height:1.45}
+.ask em{font-style:normal;color:var(--mid);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--hair);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+textarea{font:inherit;font-size:14px;border:1px solid var(--hair);border-radius:var(--r);padding:11px 13px;resize:vertical;min-height:64px;color:var(--ink)}
+.send{background:var(--ink);color:#fff;border-radius:var(--r);padding:12px;font-size:14px;font-weight:600}
+.send:disabled{background:#B9C3CE;cursor:not-allowed}
+.hint{font-size:12px;color:var(--faint);text-align:center}
+.slack{font-size:13px;color:var(--mid);border:1px dashed var(--hair);border-radius:var(--r);padding:10px 12px;line-height:1.45}
+.hidden{display:none!important}
+
+/* the memorable moment: the decision becomes a signed record */
+.record{border-radius:var(--r);background:var(--sunk);padding:14px;display:flex;flex-direction:column;gap:10px}
+.record .t{font-size:13px;font-weight:600}
+.entry{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:13px;line-height:1.45;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.entry.in{opacity:1;transform:none}
+.entry i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--surface);border:1px solid var(--hair);display:grid;place-items:center;font-size:12px}
+.done{display:flex;flex-direction:column;gap:12px}
+.stamp{align-self:flex-start;border:2px solid var(--blue);color:var(--blue);border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px;transform:rotate(-3deg) scale(1.4);opacity:0;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .2s}
+.stamp.in{transform:rotate(-3deg) scale(1);opacity:1}
+.undo{font-size:13px;color:var(--blue);font-weight:600;align-self:flex-start}
+
+.foot{font-size:12px;color:var(--faint);line-height:1.5}
+.nav a.dead{opacity:.55;pointer-events:none}
+table.q{width:100%;border-collapse:collapse;font-size:14px}
+.q th{text-align:left;font-size:12px;font-weight:500;color:var(--faint);padding:12px 16px;border-bottom:1px solid var(--hair)}
+.q td{padding:14px 16px;border-bottom:1px solid var(--sunk);vertical-align:middle}
+.q td small{display:block;font-size:12px;color:var(--faint);margin-top:2px}
+.q tr.hot{background:#FFFBF2;cursor:pointer}
+.q tr.hot:hover{background:var(--amber-bg)}
+.q tr.doneRow{background:var(--surface);cursor:default}
+.flag{font-size:13px;color:#6B4708;background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:var(--r-sm);padding:3px 8px;white-space:nowrap}
+.quiet{color:var(--mid);font-size:13px}
+.pill.rv{background:var(--blue-bg);color:var(--blue)}
+.pill.dc{background:#FBE9E7;color:#B42318}
+.btn.sm{padding:6px 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.cols.two{grid-template-columns:1.2fr 1fr}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:150px 1fr 64px;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:12px;background:var(--sunk);border-radius:6px;overflow:hidden}
+.bar .fl{height:100%;background:var(--ink);border-radius:6px;transition:width .6s}
+.bar.top .fl{background:var(--amber)}
+.bar b{text-align:right;font-weight:600}
+@media (max-width:760px){.cols.two{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 30px}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.3s;pointer-events:none}
+.toast.in{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){.cols{grid-template-columns:1fr 1fr}.cols .card:last-child{grid-column:1/-1}}
+@media (max-width:760px){.app{grid-template-columns:1fr}.side{display:none}main{padding:16px}.cols{grid-template-columns:1fr}.demo{flex-direction:column;align-items:flex-start;padding:10px 16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo" role="region" aria-label="Prototype controls">
+  <span><b>Concept prototype by Jeshmi.</b> Built from AiPrise's public pages. Not their product, and the data is made up.</span>
+  <div class="seg" role="group" aria-label="Compare flows">
+    <button id="mProposed" aria-pressed="true">Proposed flow</button>
+    <button id="mToday" aria-pressed="false">Today's flow</button>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">Compliance desk</div>
+    <nav class="nav">
+      <a href="#queue" data-v="queue">Review queue <span class="n" id="qn">248</span></a>
+      <a href="#learn" data-v="learn">What Athena learned</a>
+      <a href="#" class="dead">My cases <span class="n">12</span></a>
+      <a href="#" class="dead">Audit log</a>
+      <a href="#" class="dead">Settings</a>
+    </nav>
+  </aside>
+
+  <main id="vQueue" class="view">
+    <div class="head">
+      <div>
+        <h1>Review queue</h1>
+        <div class="meta">Cases Athena couldn't clear on its own. Ones where the evidence disagrees come first.</div>
+      </div>
+      <div class="who">Reviewer: Meera K.</div>
+    </div>
+    <div class="card" style="padding:0;gap:0;overflow:auto">
+      <table class="q">
+        <thead><tr><th>Business</th><th>Athena</th><th>Needs your eyes</th><th>Waiting</th><th></th></tr></thead>
+        <tbody>
+          <tr class="hot" id="rowNW" tabindex="0" data-open>
+            <td><b>Northwind Traders Pvt Ltd</b><small>New merchant, KYB</small></td>
+            <td><span class="pill">Clean</span></td>
+            <td><span class="flag">Evidence disagrees: address</span></td>
+            <td>4 min</td><td><button class="btn sm" data-open>Review</button></td>
+          </tr>
+          <tr><td><b>Halden Exports LLP</b><small>New merchant, KYB</small></td><td><span class="pill rv">Review</span></td><td><span class="flag">Director on watchlist, partial name</span></td><td>11 min</td><td><button class="btn sm" disabled>Review</button></td></tr>
+          <tr><td><b>Kestrel Foods</b><small>Periodic re-check</small></td><td><span class="pill">Clean</span></td><td><span class="flag">Evidence disagrees: tax ID</span></td><td>19 min</td><td><button class="btn sm" disabled>Review</button></td></tr>
+          <tr><td><b>Bluefin Retail Pvt Ltd</b><small>New merchant, KYB</small></td><td><span class="pill rv">Review</span></td><td class="quiet">Document unreadable</td><td>26 min</td><td><button class="btn sm" disabled>Review</button></td></tr>
+          <tr><td><b>Ostara Labs</b><small>New merchant, KYB</small></td><td><span class="pill dc">Decline</span></td><td class="quiet">Sanctions match, confirm</td><td>31 min</td><td><button class="btn sm" disabled>Review</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="foot">Only the first case is clickable in this prototype.</p>
+  </main>
+
+  <main id="vLearn" class="view hidden">
+    <div class="head">
+      <div>
+        <h1>What Athena learned this week</h1>
+        <div class="meta">Every time a reviewer goes against Athena, the reason lands here. For team leads and the model team.</div>
+      </div>
+    </div>
+    <div class="cols two">
+      <section class="card">
+        <h2>Why reviewers disagreed with Athena</h2>
+        <p class="sub"><span id="tot">62</span> overrides out of 1,140 cases this week.</p>
+        <div class="bars" id="bars"></div>
+      </section>
+      <section class="card">
+        <h2>Suggested change</h2>
+        <div class="verdict">
+          <p class="quote">Weigh the address match in Athena's verdict.</p>
+          <p class="sub">Address mismatch was the top reason for overriding a Clean verdict: <b id="addrN">31</b> times this week. 27 of those businesses later sent corrected documents.</p>
+        </div>
+        <p class="sub">If Athena had weighed it, these cases would have arrived as Review instead of Clean, and reviewers wouldn't have had to catch it themselves.</p>
+        <button class="send" id="toModel" style="align-self:flex-start;padding:11px 16px">Send to model team</button>
+        <div class="rule"></div>
+        <h2 style="font-size:14px">Latest override</h2>
+        <p class="sub" id="latest">None yet in this session. Review the Northwind case to add one.</p>
+      </section>
+    </div>
+    <p class="foot">All numbers here are made up to show the idea.</p>
+  </main>
+
+  <main id="vCase" class="view hidden">
+    <div class="head">
+      <div>
+        <a class="back" href="#queue" data-v="queue">Back to review queue</a>
+        <h1>Northwind Traders Pvt Ltd <span class="tag">New merchant, KYB</span></h1>
+        <div class="meta">Case KYB-20481, opened 4 minutes ago</div>
+      </div>
+      <div class="who">Reviewer: Meera K. <button class="btn">Reassign</button></div>
+    </div>
+
+    <button class="check" id="checkFirst" aria-describedby="conflicts">
+      <span>⚠ <strong>Check first: the address doesn't match.</strong> Registry says Pune, website says Indore.</span>
+      <span class="why">Athena's verdict didn't weigh this. Show me</span>
+    </button>
+
+    <div class="cols">
+      <section class="card" aria-labelledby="h1a">
+        <h2 id="h1a"><span class="step">1</span>What Athena says</h2>
+        <div class="verdict">
+          <div class="vrow">Verdict <span class="pill">Clean</span></div>
+          <p class="quote">"Registered business, live website, no adverse media."</p>
+          <div class="vrow">Recommended action: Approve</div>
+        </div>
+        <ul class="ev" aria-label="Evidence by source">
+          <li><span class="ok">✓</span><div><div class="src">Registry</div><div class="v">Active since 2017</div></div></li>
+          <li><span class="ok">✓</span><div><div class="src">Directors</div><div class="v">Match ID checks</div></div></li>
+          <li><span class="ok">✓</span><div><div class="src">Screening</div><div class="v">No sanctions or adverse media</div></div></li>
+          <li><span class="warn">!</span><div><div class="src">Website</div><div class="v">Domain registered 6 days ago</div></div></li>
+        </ul>
+        <a class="link" href="#">Open full evidence</a>
+      </section>
+
+      <section class="card" aria-labelledby="h2a" id="conflicts">
+        <h2 id="h2a"><span class="step">2</span>Where the evidence disagrees</h2>
+        <p class="sub">Side by side, so you don't jump between tabs.</p>
+        <div class="conf" id="confAddr">
+          <h3>Address</h3>
+          <div class="pair">
+            <div class="fact"><small>Company registry</small><span>14 MG Road, Pune</span></div>
+            <div class="fact"><small>Website contact page</small><span>Vijay Nagar, Indore</span></div>
+          </div>
+        </div>
+        <div class="conf">
+          <h3>Age</h3>
+          <div class="pair">
+            <div class="fact"><small>Company registered</small><span>9 years ago</span></div>
+            <div class="fact"><small>Website domain</small><span>6 days ago</span></div>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <p class="sub">Athena flagged the new website but still said Clean. The address check isn't part of its verdict today.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h3a" aria-live="polite">
+        <h2 id="h3a"><span class="step">3</span>Your decision</h2>
+
+        <div id="form">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="choices" role="group" aria-label="Decision">
+              <button class="choice" data-d="Approve" aria-pressed="false">Approve</button>
+              <button class="choice" data-d="Request docs" aria-pressed="false">Request docs</button>
+              <button class="choice" data-d="Decline" aria-pressed="false">Decline</button>
+            </div>
+            <p class="ask" id="ask"><em>Pick a decision. Athena recommends Approve.</em></p>
+
+            <div id="reasonBlock" class="hidden" style="display:flex;flex-direction:column;gap:12px">
+              <div class="chips" role="group" aria-label="Reason">
+                <button class="chip" aria-pressed="false">Address mismatch</button>
+                <button class="chip" aria-pressed="false">Website too new</button>
+                <button class="chip" aria-pressed="false">Document unclear</button>
+                <button class="chip" aria-pressed="false">Other</button>
+              </div>
+              <textarea id="note" aria-label="Note for the record (optional)" placeholder="Note for the record (optional)"></textarea>
+            </div>
+
+            <div class="slack hidden" id="slackNote">To tell Athena it was wrong, share feedback in Slack or flag it on the business profile. (Today's flow, from AiPrise's Athena FAQ.)</div>
+
+            <button class="send" id="send" disabled>Choose a decision</button>
+            <p class="hint" id="hint">Your reason is saved to the audit trail and sent to Athena as feedback.</p>
+          </div>
+        </div>
+
+        <div id="done" class="done hidden">
+          <span class="stamp" id="stamp">Recorded</span>
+          <div class="record">
+            <div class="t">One decision, two records</div>
+            <div class="entry" id="e1"><i>1</i><span id="e1t"></span></div>
+            <div class="entry" id="e2"><i>2</i><span id="e2t"></span></div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:center">
+            <button class="send" id="next" style="padding:10px 16px">Back to queue</button>
+            <button class="undo" id="seeLearn">See what Athena learned</button>
+            <button class="undo" id="undo">Undo</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <p class="foot">Why this screen: Athena is in beta, "the final call remains with the reviewer," and today a reviewer's disagreement is shared in Slack. Here, disagreeing happens inside the case, and the reason becomes both the audit record and Athena's training signal.</p>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let decision=null,reason=null,mode='proposed';
+const ATHENA='Approve';
+const send=$('#send'),ask=$('#ask'),rb=$('#reasonBlock');
+
+function render(){
+  const today=mode==='today';
+  const against=decision&&decision!==ATHENA;
+  $('#slackNote').classList.toggle('hidden',!(today&&against));
+  rb.classList.toggle('hidden',!(against&&!today));
+  $('#hint').classList.toggle('hidden',today);
+  $('#checkFirst').classList.toggle('hidden',today);
+  if(!decision){ask.innerHTML='<em>Pick a decision. Athena recommends Approve.</em>';}
+  else if(!against){ask.innerHTML='You agree with Athena. <em>No reason needed.</em>';}
+  else if(today){ask.innerHTML='You\u2019re going against Athena. <em>There\u2019s no place to say why in this case.</em>';}
+  else{ask.innerHTML='You\u2019re going against Athena\u2019s Clean verdict. <em>What\u2019s the reason?</em>';}
+  const ready=decision&&(!against||today||reason);
+  send.disabled=!ready;
+  send.textContent=!decision?'Choose a decision':decision==='Request docs'?'Send request to customer':decision==='Decline'?'Decline merchant':'Approve merchant';
+}
+$$('.choice').forEach(b=>b.onclick=()=>{decision=b.dataset.d;$$('.choice').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$$('.chip').forEach(b=>b.onclick=()=>{reason=b.textContent;$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+function setMode(m){mode=m;$('#mProposed').setAttribute('aria-pressed',m==='proposed');$('#mToday').setAttribute('aria-pressed',m==='today');reset();}
+$('#mProposed').onclick=()=>setMode('proposed');$('#mToday').onclick=()=>setMode('today');
+
+$('#checkFirst').onclick=()=>{const c=$('#confAddr');c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1400)};
+
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('in');setTimeout(()=>el.classList.remove('in'),2600)}
+send.onclick=()=>{
+  const against=decision!==ATHENA,today=mode==='today';
+  const time=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  $('#e1t').textContent=against
+    ? `Audit trail, ${time}: Meera K. changed Athena's Clean verdict to ${decision}.`+(today?' No reason recorded.':` Reason: ${reason}.`)+(($('#note').value&&!today)?` Note: "${$('#note').value}"`:'')
+    : `Audit trail, ${time}: Meera K. approved, in line with Athena.`;
+  $('#e2t').textContent=against
+    ? (today?'Athena feedback: none. It only learns if someone posts in Slack.':`Athena feedback: "${reason}" was missed on this case. Saved here, not lost in Slack.`)
+    : 'Athena feedback: confirmed correct.';
+  $('#form').classList.add('hidden');$('#done').classList.remove('hidden');
+  ['#stamp','#e1','#e2'].forEach((s,i)=>setTimeout(()=>$(s).classList.add('in'),80+i*260));
+  $('#qn').textContent='247';
+  toast(decision==='Request docs'?'Request sent to Northwind Traders':decision==='Decline'?'Northwind Traders declined':'Northwind Traders approved');
+};
+function reset(){decision=null;reason=null;$('#note').value='';$$('.choice,.chip').forEach(x=>x.setAttribute('aria-pressed',false));
+  ['#stamp','#e1','#e2'].forEach(s=>$(s).classList.remove('in'));$('#done').classList.add('hidden');$('#form').classList.remove('hidden');$('#qn').textContent='248';render();}
+$('#undo').onclick=()=>{reset();markRow(false);addOverride(false)};
+
+// ---- views ----
+function show(v){['queue','case','learn'].forEach(x=>$('#v'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',x!==v));
+  $$('.nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===(v==='case'?'queue':v)));window.scrollTo(0,0)}
+$$('[data-v]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.v)}));
+$('#rowNW').addEventListener('click',()=>{if(!$('#rowNW').classList.contains('doneRow'))show('case')});
+$('#rowNW').addEventListener('keydown',e=>{if(e.key==='Enter')$('#rowNW').click()});
+$('#next').onclick=()=>show('queue');$('#seeLearn').onclick=()=>show('learn');
+
+let counts={'Address mismatch':31,'Website too new':14,'Document unclear':11,'Other':6};
+function drawBars(hi){const max=Math.max(...Object.values(counts));$('#bars').innerHTML=Object.entries(counts).map(([k,n],i)=>
+  `<div class="bar ${i===0?'top':''}"><span>${k}</span><div class="tr"><div class="fl" style="width:${n/max*100}%"></div></div><b>${n}${hi===k?' <span style="color:var(--amber)">(+1)</span>':''}</b></div>`).join('');$('#addrN').textContent=counts['Address mismatch'];$('#tot').textContent=Object.values(counts).reduce((a,b)=>a+b,0)}
+let added=null;
+function addOverride(on){if(added){counts[added]--;added=null;$('#latest').textContent='None yet in this session. Review the Northwind case to add one.'}
+  if(on&&decision!==ATHENA&&mode==='proposed'&&reason){counts[reason]++;added=reason;$('#latest').textContent=`Meera K. on Northwind Traders: Clean changed to ${decision}. Reason: ${reason}.`+($('#note').value?` "${$('#note').value}"`:'')}
+  drawBars(added)}
+function markRow(on){const r=$('#rowNW');r.classList.toggle('doneRow',on);r.classList.toggle('hot',!on);
+  r.cells[2].innerHTML=on?`<span class="quiet">${decision==='Request docs'?'Documents requested':decision}</span>`:'<span class="flag">Evidence disagrees: address</span>';
+  r.cells[4].innerHTML=on?'<span class="quiet">Done</span>':'<button class="btn sm" data-open>Review</button>'}
+const _send=send.onclick;send.onclick=()=>{_send();markRow(true);addOverride(true)};
+$('#toModel').onclick=()=>{$('#toModel').textContent='Sent to model team';$('#toModel').disabled=true;toast('Suggestion sent to the model team')};
+drawBars();
+render();
+(function(){const h=location.hash.slice(1);
+  const pick=()=>{decision='Request docs';reason='Address mismatch';$$('.choice').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===decision));$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x.textContent===reason));$('#note').value='Asked for current proof of business address.';render()};
+  if(h==='learn'){decision='Request docs';reason='Address mismatch';addOverride(true);decision=null;reason=null;show('learn');return}
+  if(h==='today'){setMode('today');show('case');decision='Request docs';$$('.choice').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===decision));render();return}
+  if(h==='case'){show('case');return}
+  if(h==='decide'){show('case');pick();return}
+  if(h==='recorded'){show('case');pick();send.onclick();document.querySelectorAll('.stamp,.entry').forEach(e=>e.classList.add('in'));$('#toast').classList.remove('in');return}
+  show('queue')})();
+</script>
+</body>
+</html>
