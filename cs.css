@@ -421,3 +421,8 @@ table.cmp { width: 100%; border-collapse: collapse; min-width: 760px; font-size:
   .bandrow { grid-template-columns: 1fr; gap: 10px; }
   .bignum { font-size: 46px; }
 }
+
+/* plain pass: sentence-case labels, no tracked caps, no decorative dot */
+.top .crumb,.kicker,.tldr dt,.lab,.num,.cmp th,.rej,.story dt,.facts dt{text-transform:none!important;letter-spacing:0!important;font-family:inherit!important}
+.tldr dt,.lab,.cmp th,.story dt,.facts dt{font-size:13px!important}
+.kicker .dot{display:none}

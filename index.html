@@ -3,18 +3,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jeshmi Hamitkhani · Product Designer, B2B SaaS &amp; AI</title>
-<meta name="description" content="Product designer in Bengaluru. I design the decision, not the dashboard. B2B SaaS and AI products — one shipped and live.">
+<meta name="description" content="Product designer in Bengaluru. I design the decision, not the dashboard. B2B SaaS and AI products, one shipped and live.">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jeshmiportfolio.vercel.app/">
 <meta property="og:title" content="Jeshmi Hamitkhani · Product Designer, B2B SaaS &amp; AI">
-<meta property="og:description" content="I design the decision, not the dashboard. B2B SaaS and AI products — one shipped and live.">
+<meta property="og:description" content="I design the decision, not the dashboard. B2B SaaS and AI products, one shipped and live.">
 <meta property="og:image" content="https://jeshmiportfolio.vercel.app/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Jeshmi Hamitkhani — product designer. A pixel wildflower meadow under a blue sky.">
+<meta property="og:image:alt" content="Jeshmi Hamitkhani, product designer. A pixel wildflower meadow under a blue sky.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://jeshmiportfolio.vercel.app/og-card.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,7 +48,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1
   overflow-x:hidden;-webkit-font-smoothing:antialiased;font-size:16px;letter-spacing:-.005em}
 a{color:inherit}
 ::selection{background:var(--ink);color:var(--bg)}
-.lbl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.lbl{font-size:13px;text-transform:none;color:var(--faint)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 var(--gut)}
 
 /* ── nav ── */
@@ -88,8 +88,8 @@ h1 span>i{display:block;font-style:normal;transform:translateY(108%);
 .field canvas{display:block;width:100%;height:clamp(230px,34vh,360px);cursor:crosshair;outline:none}
 .field canvas:focus-visible{outline:2px solid var(--grn);outline-offset:-3px}
 
-.fcap{position:absolute;right:var(--gut);bottom:9px;z-index:4;font-family:var(--mono);font-size:9.5px;
-  letter-spacing:.09em;text-transform:uppercase;color:#2B3327;background:rgba(255,255,255,.76);
+.fcap{position:absolute;right:var(--gut);bottom:9px;z-index:4;font-size:13px;
+  text-transform:none;color:#2B3327;background:rgba(255,255,255,.76);
   border-radius:99px;padding:4px 10px;pointer-events:none}
 @media (max-width:760px){.fcap{display:none}}
 
@@ -105,13 +105,13 @@ section{padding:var(--s8) 0 0}
 /* ── work: tags, title, one outcome with the number in bold ── */
 article.wk.wk-nda{background:var(--paper,#FAFAF8);border:1px solid var(--hair);border-radius:20px;padding:var(--s6) clamp(20px,3vw,36px);margin-top:var(--s6)}
 .nda-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:var(--s4);max-width:720px}
-.nda-facts dt{font:500 11px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+.nda-facts dt{font:500 13px/1 inherit;text-transform:none;color:var(--mid)}
 .nda-facts dd{margin:8px 0 0;font-size:15px;color:var(--ink)}
 .nda-facts dd b{font-size:22px;font-weight:600;letter-spacing:-.02em}
 @media(max-width:560px){.nda-facts{grid-template-columns:1fr}}
 .wk{display:block;text-decoration:none;padding:var(--s6) 0;border-bottom:1px solid var(--hair)}
-.tags{display:flex;flex-wrap:wrap;gap:6px 9px;font-family:var(--mono);font-size:11px;
-  letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+.tags{display:flex;flex-wrap:wrap;gap:6px 9px;font-size:13px;
+  text-transform:none;color:var(--faint)}
 .tags .liv{color:var(--grn);font-weight:500}
 .wk h3{font-weight:500;font-size:clamp(24px,3.2vw,40px);
   line-height:1.1;letter-spacing:-.036em;margin-top:var(--s2);max-width:20ch;transition:color .25s}
@@ -152,14 +152,14 @@ article.wk.wk-nda{background:var(--paper,#FAFAF8);border:1px solid var(--hair);b
 /* a fixed 4:5 frame, so the photograph is cropped rather than stretched */
 .port img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;
   object-position:center 22%;border-radius:2px}
-.port figcaption{margin-top:var(--s2);font-family:var(--mono);font-size:10px;
-  letter-spacing:.11em;text-transform:uppercase;color:var(--faint);line-height:1.9}
+.port figcaption{margin-top:var(--s2);font-size:13px;
+  text-transform:none;color:var(--faint);line-height:1.9}
 /* the facts a hiring manager scans for, in one block instead of hidden in prose */
 .facts{margin-top:var(--s4);border-top:1px solid var(--ink);
   display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 var(--s4)}
 .facts > div{padding:var(--s3) 0;border-bottom:1px solid var(--hair)}
-.facts dt{font-family:var(--mono);font-size:10px;letter-spacing:.11em;
-  text-transform:uppercase;color:var(--faint)}
+.facts dt{font-size:13px;
+  text-transform:none;color:var(--faint)}
 .facts dd{margin-top:6px;font-size:15px;line-height:1.5;color:var(--ink)}
 @media (max-width:860px){.me{grid-template-columns:1fr;gap:var(--s5)}
   .port{position:static;max-width:240px}}
@@ -168,17 +168,17 @@ article.wk.wk-nda{background:var(--paper,#FAFAF8);border:1px solid var(--hair);b
 .xp{list-style:none;padding-top:var(--s4)}
 .xp li{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr);gap:var(--s4);
   padding:var(--s4) 0;border-bottom:1px solid var(--hair)}
-.xp .when{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);line-height:1.8}
+.xp .when{font-size:13px;text-transform:none;color:var(--faint);line-height:1.8}
 .xp .when b{display:block;color:var(--mid);font-weight:400}
 .xp h3{font-size:17px;font-weight:500;letter-spacing:-.015em}
 .xp p{color:var(--mid);font-size:14.5px;line-height:1.62;margin-top:6px;max-width:66ch}
 .nda{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:14px}
 .nda div{border:1px solid var(--hair);border-radius:6px;padding:11px 13px}
-.nda dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.nda dt{font-size:13px;text-transform:none;color:var(--faint)}
 .nda dd{font-size:13.5px;margin-top:4px;line-height:1.45}
 .nda dd b{color:var(--grn);font-weight:600}
-.toolhead{padding-top:var(--s6);font-family:var(--mono);font-size:10px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--faint)}
+.toolhead{padding-top:var(--s6);font-size:13px;
+  text-transform:none;color:var(--faint)}
 .tools{position:relative;display:flex;flex-wrap:wrap;gap:var(--s1);padding-top:var(--s2)}
 .tools span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--hair);border-radius:99px;
   padding:7px 14px 7px 9px;font-size:13.5px;color:var(--ink);
@@ -203,7 +203,7 @@ canvas.beeC{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 .det{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:4px var(--s3);
   margin-top:var(--s6);padding-top:var(--s3);border-top:1px solid var(--hair)}
 .det > div{padding:11px 0}
-.det dt{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.det dt{font-size:13px;text-transform:none;color:var(--faint)}
 .det dd{margin-top:5px;font-size:15px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .det a{text-decoration:none;border-bottom:1px solid var(--hair)}
 .det a:hover{border-color:var(--ink)}
@@ -212,7 +212,7 @@ canvas.beeC{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
   border:0;border-radius:99px;padding:4px 9px;cursor:pointer}
 .cp:hover{background:color-mix(in srgb,var(--ink) 13%,transparent)}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:44px 0 0;
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  font-size:13px;text-transform:none;color:var(--faint)}
 
 /* ── the closing valley ── */
 .scene{width:100vw;margin-left:calc(50% - 50vw);margin-top:34px;position:relative}
@@ -223,11 +223,11 @@ canvas.beeC{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 .scene canvas:focus-visible{outline:2px solid var(--grn);outline-offset:-4px}
 .scap{position:absolute;left:var(--gut);right:var(--gut);bottom:12px;display:flex;
   justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;pointer-events:none}
-.scap span{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+.scap span{font-size:13px;text-transform:none;
   color:#0B0B0B;background:rgba(255,255,255,.8);border-radius:99px;padding:5px 12px;backdrop-filter:blur(6px)}
 @media (max-width:760px){.scap span{display:none}}
-.regrow{pointer-events:auto;font-family:var(--mono);font-size:10px;letter-spacing:.09em;
-  text-transform:uppercase;color:#0B0B0B;background:rgba(255,255,255,.86);border:0;
+.regrow{pointer-events:auto;font-size:13px;
+  text-transform:none;color:#0B0B0B;background:rgba(255,255,255,.86);border:0;
   border-radius:99px;padding:6px 13px;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s}
 .regrow:hover{background:#fff}
 .field{position:relative}
@@ -249,7 +249,7 @@ canvas.bugs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 /* ── hero: name and work on the left, a dandelion you can blow on at the right ── */
 .dh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,72px);height:calc(100svh - 58px);min-height:600px;max-height:980px;padding:14px 14px 14px var(--gut)}
 .dh-lead{display:flex;flex-direction:column;justify-content:center;max-width:560px;width:100%}
-.dh-meta{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:clamp(14px,2vw,22px)}
+.dh-meta{font-size:13px;text-transform:none;color:var(--faint);margin-bottom:clamp(14px,2vw,22px)}
 .dh h1{font-size:clamp(72px,9.6vw,148px);line-height:.9;letter-spacing:-.055em}
 .dh-pov{margin-top:clamp(20px,2.6vw,30px);max-width:30ch;font-size:clamp(19px,2vw,24px);line-height:1.42;letter-spacing:-.015em;color:var(--mid)}
 .dh-pov b{font-weight:500;color:var(--ink)}
@@ -323,9 +323,9 @@ canvas.bugs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 #work article.wk.wk-nda{background:none;border:0;border-radius:0;margin:0;padding:var(--s7) 0}
 #work .wk .media.nda-cover{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,2.6vw,36px);border-radius:22px;
   background:linear-gradient(160deg,color-mix(in srgb,var(--ink) 4%,var(--bg)),color-mix(in srgb,var(--grn-l) 10%,var(--bg)));border:1px solid var(--hair)}
-.nc-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.nc-top{display:flex;justify-content:space-between;font-size:13px;text-transform:none;color:var(--faint)}
 .nc-stat b{display:block;font-size:clamp(64px,8vw,120px);font-weight:500;letter-spacing:-.05em;line-height:.9;color:var(--ink)}
-.nc-foot{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.nc-foot{font-size:13px;text-transform:none;color:var(--faint)}
 .nc-stat span{display:block;margin-top:10px;font-size:15px;color:var(--mid)}
 #work .wk-nda .nda-facts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--s3)}
 @media (min-width:900px){
@@ -382,7 +382,7 @@ body{counter-reset:sec}
 .end{margin:var(--s8) 14px 0;padding:var(--s7) calc(var(--gut) - 14px) var(--s5);border-radius:32px 32px 0 0;background:#0E110D;color:#F4F4F2;
   --ink:#F4F4F2;--mid:#A6ABA1;--faint:#7E847A;--hair:rgba(255,255,255,.12)}
 .end h2 a{color:#A8D78E}.end h2 a:hover{border-color:#A8D78E}
-.end .blr i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#A8D78E;margin-right:8px;vertical-align:1px;animation:blink 2.4s ease-in-out infinite}
+.end .blr i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#A8D78E;margin-right:8px;vertical-align:1px;display:none}
 @keyframes blink{50%{opacity:.3}}
 .close{margin:0 14px;border-radius:0 0 32px 32px;overflow:hidden;margin-bottom:14px}
 .close::before{background:linear-gradient(#0E110D,rgba(14,17,13,.25) 45%,transparent 70%)!important}
@@ -417,7 +417,7 @@ body{counter-reset:sec}
 .jr-s{position:relative;display:flex;flex-direction:column;padding:clamp(18px,2vw,26px);border-radius:22px;background:color-mix(in srgb,var(--ink) 3.5%,var(--bg));border:1px solid var(--hair);min-height:100%}
 .jr-s::before{content:"";position:absolute;top:-34px;left:clamp(18px,2vw,26px);width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
 .jr-y{font-size:clamp(34px,3.4vw,52px);font-weight:500;letter-spacing:-.045em;line-height:1}
-.jr-k{margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:8px}
+.jr-k{margin-top:12px;font-size:13px;text-transform:none;color:var(--faint);display:flex;align-items:center;gap:8px}
 .jr-s h3{margin-top:14px;font-size:17px;font-weight:500;letter-spacing:-.015em;line-height:1.3}
 .jr-s p{margin-top:8px;font-size:14px;line-height:1.55;color:var(--mid)}
 .jr-b{align-self:flex-start;margin-top:14px;font-family:var(--mono);font-size:11.5px;padding:6px 10px;border-radius:99px;background:color-mix(in srgb,var(--grn-l) 18%,transparent);color:var(--ink)}
@@ -425,7 +425,7 @@ body{counter-reset:sec}
 .jr-now{background:#0E110D;border-color:color-mix(in srgb,#A8D78E 32%,transparent);color:#F4F4F2}
 .jr-now .jr-k,.jr-now .jr-d{color:#8E948A}.jr-now p{color:#B4B9AF}
 .jr-now::before{background:#A8D78E;border-color:#A8D78E;box-shadow:0 0 0 5px color-mix(in srgb,#A8D78E 25%,transparent)}
-.jr-now .jr-k i{width:7px;height:7px;border-radius:50%;background:#A8D78E;animation:blink 2.4s ease-in-out infinite}
+.jr-now .jr-k i{width:7px;height:7px;border-radius:50%;background:#A8D78E;display:none}
 @media (prefers-reduced-motion:no-preference){.jr-s{transition:transform .5s cubic-bezier(.16,1,.3,1)}.jr-s:hover{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.jr::after{transition:none;transform:scaleX(1)}}
 @media (max-width:899px){
@@ -438,12 +438,12 @@ body{counter-reset:sec}
 
 /* ── tools as a small workbench: three stages, each tool with what it's for ── */
 .bench{margin-top:var(--s7)}
-.bench-h{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.bench-h{font-size:13px;text-transform:none;color:var(--faint)}
 .bench-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);margin-top:var(--s3)}
 .bench-c{position:relative;padding:clamp(18px,2vw,24px);border-radius:22px;border:1px solid var(--hair);background:var(--bg)}
 .bench-c:not(:last-child)::after{content:"→";position:absolute;right:calc(-1 * clamp(12px,1.4vw,20px) / 2 - 7px);top:50%;transform:translateY(-50%);
   font-size:14px;color:var(--faint);background:var(--bg);width:14px;text-align:center;z-index:1}
-.bench-k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.bench-k{font-size:13px;text-transform:none;color:var(--faint)}
 .bench-c ul{list-style:none;margin-top:14px;display:grid;gap:12px}
 .bench-c li{display:flex;align-items:center;gap:12px}
 .bench-c img{width:36px;height:36px;border-radius:10px;flex:none;box-shadow:0 0 0 1px var(--hair);transition:transform .45s cubic-bezier(.16,1,.3,1)}
@@ -464,7 +464,7 @@ body{counter-reset:sec}
 #work .wk-a:focus-visible{outline:none}#work .wk:has(.wk-a:focus-visible){outline:3px solid #2b59ff;outline-offset:3px}
 .ledger{display:grid;gap:10px;margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid color-mix(in srgb,var(--ci,var(--ink)) 12%,transparent)}
 .ledger div{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:baseline}
-.ledger dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--ci,var(--ink)) 55%,transparent)}
+.ledger dt{font-size:13px;text-transform:none;color:color-mix(in srgb,var(--ci,var(--ink)) 55%,transparent)}
 .ledger dd{font-size:14px;line-height:1.5;color:var(--ci,var(--ink))}
 .wk-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:var(--s3)}
 .wk-acts .more{margin-top:0}
@@ -560,6 +560,12 @@ h1.dh-pov{font-size:clamp(40px,4.4vw,66px);letter-spacing:-.025em;line-height:1.
 .lede{letter-spacing:-.015em}
 .end h2{letter-spacing:-.025em}
 .jr-y{letter-spacing:-.02em}
+
+/* plain pass: no decorative numbering, no scroll fades, no mono on ordinary text */
+.jr-b,.jr-d,.intro .these{font-family:inherit!important;letter-spacing:0!important;font-size:13px!important}
+.tags{column-gap:16px!important}.metx p:not(.lede){color:color-mix(in srgb,var(--ink) 74%,var(--bg))}
+#work .wk-txt::before,.sh::before,#play .sh::before,#about .sh::before,#path .sh::before{content:none!important}
+.rv,.sh.rv h2{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
 </style>
 
 <a class="skip" href="#work">Skip to work</a>
@@ -568,7 +574,7 @@ h1.dh-pov{font-size:clamp(40px,4.4vw,66px);letter-spacing:-.025em;line-height:1.
     <a class="id" href="#top"><canvas id="mk" width="48" height="48" aria-hidden="true"></canvas>Jeshmi Hamitkhani</a>
     <ul>
       <li><a class="l" href="#work">Work</a></li>
-      <li><a class="l" href="#play">Experiments</a></li>
+      <li><a class="l" href="#play">Side quests</a></li>
       <li><a class="l" href="#about">About</a></li>
       <li><a class="l cta" href="mailto:design.jeshmi@gmail.com?subject=Hello%20Jeshmi">Contact</a></li>
     </ul>
@@ -606,7 +612,7 @@ h1.dh-pov{font-size:clamp(40px,4.4vw,66px);letter-spacing:-.025em;line-height:1.
 </header>
 
 <section id="work" class="wrap">
-  <div class="sh rv"><h2>Selected work</h2><span class="lbl">One shipped · two concepts</span></div>
+  <div class="sh rv"><h2>Selected work</h2><span class="lbl">One shipped, two concepts</span></div>
 
   <article class="wk rv">
     <span class="media">
@@ -614,8 +620,8 @@ h1.dh-pov{font-size:clamp(40px,4.4vw,66px);letter-spacing:-.025em;line-height:1.
       <video data-vid data-src="img/cover-rp-motion.mp4?v=1230" data-src-m="img/cover-rp-motion-m.mp4?v=1230" muted loop playsinline preload="none" aria-hidden="true"></video>
     </span>
     <span class="wk-txt">
-    <span class="tags"><span class="liv">● Shipped &amp; live</span><span>· AI, B2B SaaS</span><span>· Web app</span><span>· Designed &amp; built</span></span>
-    <h3><a class="wk-a" href="rp.html">RetailPilot — a decision inbox for retail stock</a></h3>
+    <span class="tags"><span class="liv">Shipped &amp; live</span><span>AI, B2B SaaS</span><span>Web app</span><span>Designed &amp; built</span></span>
+    <h3><a class="wk-a" href="rp.html">RetailPilot, a decision inbox for retail stock</a></h3>
     <p class="out">Managers at 10 marts told me one reorder takes them about 30 minutes across a spreadsheet, phone calls and the ERP. I turned every stock problem into a single card, designed to bring that down to <b>about 3</b>, then built it and put it in front of real people.</p>
     <dl class="ledger"><div><dt>The call</dt><dd>One card per stock problem, with the action on it, instead of a dashboard.</dd></div><div><dt>What failed first</dt><dd>An alert feed and a dashboard. In tests with managers, nothing came first, and today’s action sat below the fold.</dd></div></dl>
     <span class="wk-acts"><span class="more" aria-hidden="true">Read the case study <span class="ar" aria-hidden="true">→</span></span><a class="proof" href="https://retailpilot-tau.vercel.app/demo" target="_blank" rel="noopener">Try the live product ↗</a></span>
@@ -628,8 +634,8 @@ h1.dh-pov{font-size:clamp(40px,4.4vw,66px);letter-spacing:-.025em;line-height:1.
       
     </span>
     <span class="wk-txt">
-    <span class="tags"><span>Product concept</span><span>· EV, mobile</span><span>· Scooter dash + app</span></span>
-    <h3><a class="wk-a" href="trip.html">Trip Confidence — can I make this trip?</a></h3>
+    <span class="tags"><span>Product concept</span><span>EV, mobile</span><span>Scooter dash + app</span></span>
+    <h3><a class="wk-a" href="trip.html">Trip Confidence: can I make this trip?</a></h3>
     <p class="out">EV riders don't want a battery percentage, they want a yes or a no. A trip check that weighs distance, terrain, traffic and riding style, and answers with <b>one verdict and one action</b>.</p>
     <dl class="ledger"><div><dt>The call</dt><dd>Answer with a verdict riders can verify, not more data.</dd></div><div><dt>What failed first</dt><dd>My first version still answered with data: a map and three equal numbers.</dd></div></dl>
     <span class="wk-acts"><span class="more" aria-hidden="true">Read the case study <span class="ar" aria-hidden="true">→</span></span></span>
@@ -642,8 +648,8 @@ h1.dh-pov{font-size:clamp(40px,4.4vw,66px);letter-spacing:-.025em;line-height:1.
       <video data-vid data-src="img/cover-toing-motion.mp4?v=1230" data-src-m="img/cover-toing-motion-m.mp4?v=1230" muted loop playsinline preload="none" aria-hidden="true"></video>
     </span>
     <span class="wk-txt">
-    <span class="tags"><span>Feature proposal</span><span>· Consumer, fintech</span><span>· Mobile</span></span>
-    <h3><a class="wk-a" href="toing.html">Toing — order together, settle up automatically</a></h3>
+    <span class="tags"><span>Feature proposal</span><span>Consumer, fintech</span><span>Mobile</span></span>
+    <h3><a class="wk-a" href="toing.html">Toing: order together, settle up automatically</a></h3>
     <p class="out">Group food orders fall apart in the group chat: who wants what, who paid, who owes. A shared basket that lets friends <b>decide, order and split the bill in one flow</b>, so nobody chases anyone for money afterwards.</p>
     <dl class="ledger"><div><dt>The trade-off</dt><dd>A 30-second group setup with a join deadline, to save minutes of menu scanning and chat later.</dd></div></dl>
     <span class="wk-acts"><span class="more" aria-hidden="true">Read the case study <span class="ar" aria-hidden="true">→</span></span><a class="proof" href="toing-checkout.html" target="_blank" rel="noopener">Try the checkout prototype ↗</a></span>
@@ -652,17 +658,17 @@ h1.dh-pov{font-size:clamp(40px,4.4vw,66px);letter-spacing:-.025em;line-height:1.
 
   <article class="wk wk-nda rv">
     <span class="media nda-cover" aria-hidden="true">
-      <span class="nc-top"><span>Innovatum · EdTech</span><span>Under NDA</span></span>
+      <span class="nc-top"><span>Innovatum, EdTech</span><span>Under NDA</span></span>
       <span class="nc-stat"><b>+27%</b><span>task completion after the redesign</span></span>
-      <span class="nc-foot">Research · Information architecture · Navigation · Testing</span>
+      <span class="nc-foot">Research, information architecture, navigation, testing</span>
     </span>
     <span class="wk-txt">
-    <span class="tags"><span>Shipped with a team</span><span>· EdTech</span><span>· Innovatum, under NDA</span></span>
+    <span class="tags"><span>Shipped with a team</span><span>EdTech</span><span>Innovatum, under NDA</span></span>
     <h3><a class="wk-a" href="mailto:design.jeshmi@gmail.com?subject=Innovatum%20walkthrough">Helping people finish what they came to do</a></h3>
     <p class="out">Users of an edtech product were dropping off before finishing key tasks. Research showed it was a wayfinding problem, not missing content. I restructured the information architecture and navigation around task priority, and task completion rose <b>27%</b>.</p>
     <dl class="ledger"><div><dt>The call</dt><dd>Treat the drop-off as a wayfinding problem, not missing content.</dd></div></dl>
     <dl class="nda-facts"><div><dt>Team</dt><dd>PM, 2 engineers, me</dd></div><div><dt>My part</dt><dd>Research, IA, navigation, testing</dd></div></dl>
-    <span class="more">Screens are under NDA. Ask me for a walkthrough <span class="ar" aria-hidden="true">→</span></span>
+    <span class="more">Screens are under NDA. Ask me for a walkthrough</span>
     </span>
   </article>
 </section>
@@ -692,15 +698,15 @@ h1.dh-pov{font-size:clamp(40px,4.4vw,66px);letter-spacing:-.025em;line-height:1.
       <img src="img/me-v2-420.webp" srcset="img/me-v2-420.webp 420w, img/me-v2.webp 760w"
         sizes="(max-width:860px) 240px, 330px" width="760" height="950"
         alt="Jeshmi Hamitkhani" loading="lazy">
-      <figcaption>Jeshmi Hamitkhani · Bengaluru</figcaption>
+      <figcaption>Jeshmi Hamitkhani, Bengaluru</figcaption>
     </figure>
     <div class="metx">
     <p class="lede rv">I find the decision hiding inside the data, then I build the thing that makes it.</p>
-    <p class="rv">I started in graphic design — brand identities and landing pages for small businesses, three years of it. That's where the craft in type, layout and colour comes from, and I still reach for it before I reach for a component library.</p>
-    <p class="rv">Then I moved into UX and found the part I actually care about: <b>the moment someone has to make a call with incomplete information.</b> Most tools make that moment harder by showing more. I try to make it easier by showing less — find the decision, cut everything that isn't helping, then prove it with real people before calling it done.</p>
+    <p class="rv">I started in graphic design: brand identities and landing pages for small businesses, three years of it. That's where the craft in type, layout and colour comes from, and I still reach for it before I reach for a component library.</p>
+    <p class="rv">Then I moved into UX and found the part I actually care about: <b>the moment someone has to make a call with incomplete information.</b> Most tools make that moment harder by showing more. I try to make it easier by showing less. Find the decision, cut everything that isn't helping, then prove it with real people before calling it done.</p>
     <p class="rv">These days I design and build. RetailPilot started as my IIT Hyderabad capstone and is now live, and I wrote the front end myself. Designing in code changed how I design: <b>I stopped drawing states I couldn't actually ship.</b></p>
       <dl class="facts rv">
-        <div><dt>Based</dt><dd>Bengaluru, India — open to remote</dd></div>
+        <div><dt>Based</dt><dd>Bengaluru, India, open to remote</dd></div>
         <div><dt>Focus</dt><dd>B2B SaaS, developer tools, AI features</dd></div>
         <div><dt>Currently</dt><dd>Contract product &amp; UX designer</dd></div>
         <div><dt>Studied</dt><dd>PG diploma in Visual Design &amp; UX, IIT Hyderabad</dd></div>
@@ -725,16 +731,16 @@ h1.dh-pov{font-size:clamp(40px,4.4vw,66px);letter-spacing:-.025em;line-height:1.
   <div class="bench">
     <p class="bench-h rv">How I work, and what I reach for</p>
     <div class="bench-g">
-      <div class="bench-c rv"><span class="bench-k">01 · Shape</span><ul><li><img src="img/tool-figma.png" alt="" width="36" height="36"><span><b>Figma</b><em>Flows into screens</em></span></li><li><img src="img/tool-framer.png" alt="" width="36" height="36"><span><b>Framer</b><em>Design to live site</em></span></li></ul></div>
-      <div class="bench-c rv"><span class="bench-k">02 · Prototype</span><ul><li><img src="img/tool-lovable.png" alt="" width="36" height="36"><span><b>Lovable</b><em>Fast prototypes</em></span></li><li><img src="img/tool-cursor.png" alt="" width="36" height="36"><span><b>Cursor</b><em>Closer to the code</em></span></li><li><img src="img/tool-antigravity.png" alt="" width="36" height="36"><span><b>Antigravity</b><em>Agent-first building</em></span></li></ul></div>
-      <div class="bench-c rv"><span class="bench-k">03 · Think</span><ul><li><img src="img/tool-claude.png" alt="" width="36" height="36"><span><b>Claude</b><em>Messy problems</em></span></li><li><img src="img/tool-chatgpt.png" alt="" width="36" height="36"><span><b>ChatGPT</b><em>Copy and edge cases</em></span></li></ul></div>
+      <div class="bench-c rv"><span class="bench-k">Shape</span><ul><li><img src="img/tool-figma.png" alt="" width="36" height="36"><span><b>Figma</b><em>Flows into screens</em></span></li><li><img src="img/tool-framer.png" alt="" width="36" height="36"><span><b>Framer</b><em>Design to live site</em></span></li></ul></div>
+      <div class="bench-c rv"><span class="bench-k">Prototype</span><ul><li><img src="img/tool-lovable.png" alt="" width="36" height="36"><span><b>Lovable</b><em>Fast prototypes</em></span></li><li><img src="img/tool-cursor.png" alt="" width="36" height="36"><span><b>Cursor</b><em>Closer to the code</em></span></li><li><img src="img/tool-antigravity.png" alt="" width="36" height="36"><span><b>Antigravity</b><em>Agent-first building</em></span></li></ul></div>
+      <div class="bench-c rv"><span class="bench-k">Think</span><ul><li><img src="img/tool-claude.png" alt="" width="36" height="36"><span><b>Claude</b><em>Messy problems</em></span></li><li><img src="img/tool-chatgpt.png" alt="" width="36" height="36"><span><b>ChatGPT</b><em>Copy and edge cases</em></span></li></ul></div>
     </div>
   </div>
 </section>
 
 </main>
 <footer class="end wrap" id="contact">
-  <h2>Let's ship something. <a href="mailto:design.jeshmi@gmail.com?subject=Hello%20Jeshmi">Say hello <span class="ar" aria-hidden="true">→</span></a></h2>
+  <h2>Let's ship something. <a href="mailto:design.jeshmi@gmail.com?subject=Hello%20Jeshmi">Say hello</a></h2>
   <p class="sub">Open to product design roles on B2B SaaS and AI, in Bengaluru or remote. I can join immediately.</p>
   <dl class="det">
     <div><dt>Email</dt><dd><a href="mailto:design.jeshmi@gmail.com">design.jeshmi@gmail.com</a><button class="cp" type="button" data-copy="design.jeshmi@gmail.com"><span data-copy-label>Copy</span></button></dd></div>
