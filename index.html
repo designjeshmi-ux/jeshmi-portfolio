@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -549,6 +550,16 @@ h1.dh-pov{font-size:clamp(34px,3.6vw,54px);line-height:1.06;letter-spacing:-.04e
 #work .proof{background:none!important;color:var(--mid)!important;padding:0;min-height:0;border-radius:0;font-size:14px;font-weight:400;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:4px;transition:color .3s,text-decoration-color .3s}
 #work .proof:hover{color:var(--ink)!important;text-decoration-color:var(--ink);transform:none}
 #work .wk-acts{margin-top:var(--s3)}
+
+/* editorial type: a soft serif for headings, the clean sans for everything else */
+:root{--serif:"Newsreader",Georgia,"Times New Roman",serif}
+h1.dh-pov,#work .sh h2,#play .sh h2,#about .sh h2,#path .sh h2,#work .wk h3,.lede,.end h2,.jr-y,.close-in p{font-family:var(--serif);font-weight:400;font-optical-sizing:auto}
+h1.dh-pov{font-size:clamp(40px,4.4vw,66px);letter-spacing:-.025em;line-height:1.04}
+#work .sh h2,#play .sh h2,#about .sh h2,#path .sh h2{letter-spacing:-.025em}
+#work .wk h3{letter-spacing:-.02em;line-height:1.08}
+.lede{letter-spacing:-.015em}
+.end h2{letter-spacing:-.025em}
+.jr-y{letter-spacing:-.02em}
 </style>
 
 <a class="skip" href="#work">Skip to work</a>
