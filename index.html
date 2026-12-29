@@ -517,6 +517,28 @@ h1.dh-pov{font-size:clamp(34px,3.6vw,54px);line-height:1.06;letter-spacing:-.04e
 .dh-frame{height:min(78svh,720px);align-self:center;border-radius:0}
 .dh-wish img{width:clamp(180px,17vw,250px)}
 @media (max-width:900px){.dh{grid-template-columns:1fr;height:auto;gap:20px;padding:40px var(--gut) 24px}.dh-reveal{margin-top:16px;min-height:0}.dh-frame{height:62svh}h1.dh-pov{font-size:clamp(32px,8.6vw,44px)}}
+
+/* open structure: no boxes. Space, hairlines and images carry the page */
+#work .wk,#work article.wk.wk-nda{background:none!important;border:0!important;border-top:1px solid var(--hair)!important;border-radius:0!important;margin:0!important;padding:clamp(56px,8vw,112px) 0!important;box-shadow:none!important;filter:none!important;transform:none!important}
+#work article.wk:nth-of-type(n){--cb:var(--bg);--ci:var(--ink);--cm:var(--mid);--cl:var(--hair)}
+#work .proof{background:var(--ink);color:var(--bg)}
+#work .wk:first-of-type{border-top:0!important}
+#work .wk.stk{position:relative!important;top:auto!important}
+#work .wk .media,#work .wk:not(.wk-nda) .media{border-radius:12px}
+#work .wk .media.nda-cover{background:color-mix(in srgb,var(--ink) 3%,var(--bg))!important;border:0!important;border-radius:12px}
+#work .wk:nth-of-type(2) .tags .liv{color:var(--grn)}
+#play,.end,.close{margin-left:0!important;margin-right:0!important;border-radius:0!important}
+#play{background:none!important;margin-top:0!important;padding:var(--s8) var(--gut) 0!important}
+#play .qd .im{border-radius:10px}
+.jr-s,.jr-now{background:none!important;border:0!important;border-radius:0!important;padding:0 clamp(8px,1.6vw,24px) 0 0!important;min-height:0!important;color:inherit}
+.jr-now .jr-k,.jr-now .jr-d{color:var(--faint)}.jr-now p{color:var(--mid)}
+.jr-s::before{left:0!important}
+.jr-s:hover{transform:none}
+.bench-c{border:0!important;border-radius:0!important;padding:0!important;background:none!important}
+.bench-c:not(:last-child)::after{display:none}
+.bench-g{gap:clamp(24px,4vw,64px)!important}
+.end{padding-left:var(--gut)!important;padding-right:var(--gut)!important}
+@media (max-width:899px){.jr-s,.jr-now{padding:0 0 28px!important}.jr-s::before{left:-30px!important}}
 </style>
 
 <a class="skip" href="#work">Skip to work</a>
@@ -1373,7 +1395,7 @@ function start(){build();window.__dh={get led(){return led},setKey:v=>keyGust=v}
 /* the work deck: cards stick and stack; the one underneath eases back */
 (()=>{const cards=[...document.querySelectorAll('#work article.wk')];if(!cards.length)return;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, mq=matchMedia('(min-width:900px) and (min-height:640px)');
-function fit(){cards.forEach((c,i)=>{c.style.setProperty('--i',i);c.classList.toggle('stk',mq.matches&&c.offsetHeight<innerHeight-110)})}
+function fit(){cards.forEach((c,i)=>{c.style.setProperty('--i',i);c.classList.toggle('stk',false)})}
 function tick(){cards.forEach((c,i)=>{const n=cards[i+1];
   if(RM||!n||!c.classList.contains('stk')){c.style.transform='';c.style.filter='';return}
   const top=78+i*16, r=n.getBoundingClientRect().top, p=Math.min(1,Math.max(0,(innerHeight-r)/(innerHeight-top-16)));
