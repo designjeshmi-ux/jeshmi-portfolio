@@ -490,6 +490,16 @@ a:hover .ar,a:focus-visible .ar,.wk:hover .more .ar{transform:translateX(6px)}
 .end h2 a:hover,.end h2 a:focus-visible{text-decoration-thickness:4px;text-underline-offset:.2em}
 .lede,.dh-pov,h1,h2,h3{text-wrap:balance}
 @media (prefers-reduced-motion:reduce){.ar,.nav a.l::after{transition:none}}
+
+/* sign-off: the name, full width, on the meadow horizon */
+.close-in{max-width:none;padding-left:clamp(20px,2.4vw,40px);padding-right:clamp(20px,2.4vw,40px)}
+.close{height:auto;min-height:clamp(240px,34vw,380px);flex-direction:column;align-items:stretch;justify-content:flex-end}
+.sig{position:relative;width:max-content;align-self:center;font-family:var(--sans);font-weight:500;font-size:26vw;line-height:.8;letter-spacing:-.065em;color:#fff;text-align:center;white-space:nowrap;margin:clamp(28px,5vw,72px) 0 clamp(4px,1.6vw,20px);padding-right:.065em;user-select:none;text-shadow:0 2px 30px rgba(14,17,13,.25)}
+.sig span{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+ .sig span{opacity:0;transform:translateY(.35em);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*55ms)}
+ .sig.in span{opacity:1;transform:none}
+}
 </style>
 
 <a class="skip" href="#work">Skip to work</a>
@@ -675,6 +685,7 @@ a:hover .ar,a:focus-visible .ar,.wk:hover .more .ar{transform:translateX(6px)}
 </footer>
 
 <section class="close" aria-label="Closing">
+  <p class="sig" aria-hidden="true"><span style="--i:0">J</span><span style="--i:1">e</span><span style="--i:2">s</span><span style="--i:3">h</span><span style="--i:4">m</span><span style="--i:5">i</span></p>
   <div class="close-in"><p>Thanks for scrolling this far.</p><button type="button" id="dh-again">Make another wish ↑</button></div>
 </section>
 
@@ -1385,5 +1396,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('#work a[href]');
 window.addEventListener('pagereveal',e=>{if(!e.viewTransition)return;let from='';try{from=navigation.activation.from.url}catch(_){}const k=key(from);if(k===undefined)return;const m=media()[cs[k]];if(!m)return;m.style.viewTransitionName='cs-media';e.viewTransition.finished.finally(()=>{m.style.viewTransitionName=''})});
 window.addEventListener('pageshow',()=>media().forEach(m=>m.style.viewTransitionName=''));
 })();
+</script>
+<script>
+(()=>{const g=document.querySelector('.sig');if(!g)return;
+const fit=()=>{g.style.fontSize='100px';const w=g.getBoundingClientRect().width,c=g.parentElement.clientWidth;if(w)g.style.fontSize=(100*c*0.96/w)+'px'};
+fit();if(document.fonts)document.fonts.ready.then(fit);new ResizeObserver(fit).observe(g.parentElement);
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){g.classList.add('in');o.disconnect()}}),{threshold:.35}).observe(g)})();
 </script>
 
