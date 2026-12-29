@@ -500,6 +500,23 @@ a:hover .ar,a:focus-visible .ar,.wk:hover .more .ar{transform:translateX(6px)}
  .sig span{opacity:0;transform:translateY(.35em);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*55ms)}
  .sig.in span{opacity:1;transform:none}
 }
+
+/* calm hero: one sentence, one delight, room to breathe */
+.dh{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,128px);padding:clamp(24px,3vw,40px) var(--gut) clamp(32px,4vw,56px);height:calc(100svh - 58px);align-items:center}
+.dh-lead{max-width:520px;justify-content:center}
+.dh-meta,.dh-open,.dh-index,.dh-wish small,.dh-count{display:none!important}
+.dh-hi{font-size:15px;color:var(--mid);margin-bottom:18px;letter-spacing:-.005em}
+h1.dh-pov{font-size:clamp(34px,3.6vw,54px);line-height:1.06;letter-spacing:-.04em;font-weight:500;color:var(--ink);max-width:14ch;margin:0}
+.dh-sub{margin-top:22px;font-size:16px;line-height:1.55;color:var(--mid);max-width:34ch}
+.dh-reveal{margin-top:28px;font-size:14px;color:var(--faint);display:flex;gap:14px;flex-wrap:wrap;min-height:22px}
+.dh-reveal span,.dh-reveal a{opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.dh-reveal a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:3px;pointer-events:none}
+.dh:has(.dh-index li.lit) .dh-reveal span{opacity:1;transform:none}
+.dh:has(.dh-index li:nth-child(1).lit) .dh-reveal a:nth-of-type(1),.dh:has(.dh-index li:nth-child(2).lit) .dh-reveal a:nth-of-type(2),.dh:has(.dh-index li:nth-child(3).lit) .dh-reveal a:nth-of-type(3){opacity:1;transform:none;pointer-events:auto}
+.dh:has(.dh-index li.lit) .dh-reveal{}
+.dh-frame{height:min(78svh,720px);align-self:center;border-radius:0}
+.dh-wish img{width:clamp(180px,17vw,250px)}
+@media (max-width:900px){.dh{grid-template-columns:1fr;height:auto;gap:20px;padding:40px var(--gut) 24px}.dh-reveal{margin-top:16px;min-height:0}.dh-frame{height:62svh}h1.dh-pov{font-size:clamp(32px,8.6vw,44px)}}
 </style>
 
 <a class="skip" href="#work">Skip to work</a>
@@ -518,9 +535,10 @@ a:hover .ar,a:focus-visible .ar,.wk:hover .more .ar{transform:translateX(6px)}
 <main id="main">
 <header class="dh" id="top">
   <div class="dh-lead">
-    <span class="dh-meta">Product designer · Bengaluru</span>
-    <h1>Jeshmi</h1>
-    <p class="dh-pov">I design the decision, not the dashboard.</p>
+    <p class="dh-hi">Hi, I'm Jeshmi.</p>
+    <h1 class="dh-pov">I design the decision, not the dashboard.</h1>
+    <p class="dh-sub">Product designer in Bengaluru, working on B2B SaaS and AI. Open to roles.</p>
+    <p class="dh-reveal" aria-hidden="true"><span>Three wishes:</span> <a href="rp.html" tabindex="-1">RetailPilot</a><a href="trip.html" tabindex="-1">Trip Confidence</a><a href="toing.html" tabindex="-1">Toing</a></p>
     <span class="dh-open"><i></i>Open to product design roles · can join immediately</span>
     <ol class="dh-index" aria-label="Case studies">
       <li><a href="rp.html" data-k="0"><span class="n">01</span><span class="t">RetailPilot <em>a decision inbox for retail stock</em></span><span class="m">Shipped · 2026</span></a></li>
