@@ -539,6 +539,16 @@ h1.dh-pov{font-size:clamp(34px,3.6vw,54px);line-height:1.06;letter-spacing:-.04e
 .bench-g{gap:clamp(24px,4vw,64px)!important}
 .end{padding-left:var(--gut)!important;padding-right:var(--gut)!important}
 @media (max-width:899px){.jr-s,.jr-now{padding:0 0 28px!important}.jr-s::before{left:-30px!important}}
+
+/* less text on the home page: image, tags, title, one line, links */
+#work .wk .out{display:none}
+#work .ledger div:not(:first-child){display:none}
+#work .ledger{border-top:0;padding-top:0;margin-top:var(--s3)}
+#work .wk-nda .nda-facts{display:none}
+#work .wk:not(.wk-nda) .more{display:none}
+#work .proof{background:none!important;color:var(--mid)!important;padding:0;min-height:0;border-radius:0;font-size:14px;font-weight:400;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:4px;transition:color .3s,text-decoration-color .3s}
+#work .proof:hover{color:var(--ink)!important;text-decoration-color:var(--ink);transform:none}
+#work .wk-acts{margin-top:var(--s3)}
 </style>
 
 <a class="skip" href="#work">Skip to work</a>
@@ -603,8 +613,8 @@ h1.dh-pov{font-size:clamp(34px,3.6vw,54px);line-height:1.06;letter-spacing:-.04e
 
   <article class="wk rv">
     <span class="media">
-      <img src="img/cover-ola-motion-poster.webp?v=1226b" srcset="img/cover-ola-motion-poster-800.webp?v=1226b 800w, img/cover-ola-motion-poster.webp?v=1226b 1600w" sizes="(max-width:880px) 92vw, 780px" alt="Trip Confidence verdict screen" loading="lazy" width="1600" height="1100">
-      <video data-vid data-src="img/cover-ola-motion.mp4?v=1226b" data-src-m="img/cover-ola-motion-m.mp4?v=1226b" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <img src="img/cover-ola-clean.webp?v=2" srcset="img/cover-ola-clean-800.webp?v=2 800w, img/cover-ola-clean.webp?v=2 1600w" sizes="(max-width:880px) 92vw, 780px" alt="Trip Confidence verdict screen" loading="lazy" width="1600" height="1100">
+      
     </span>
     <span class="wk-txt">
     <span class="tags"><span>Product concept</span><span>· EV, mobile</span><span>· Scooter dash + app</span></span>
