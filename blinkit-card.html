@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blinkit Money card · Jeshmi</title>
+<meta name="description" content="An unofficial Blinkit Money card concept by Jeshmi Hamitkhani: a semi-agamograph card whose folded art turns from saffron to green as it tilts.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14210F;--soft:#56624F;--f:'Bricolage Grotesque',system-ui,sans-serif;--s:1}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:var(--f);color:var(--ink);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 90% at 50% 38%,#F4F5EF 0%,#E2E6DA 45%,#BFC6B3 100%);overflow:hidden}
+.room{position:relative;height:100vh;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.top{position:absolute;top:26px;left:32px;right:32px;display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+.top b{font-weight:500;color:var(--ink)}
+.why{margin-top:4px;max-width:34ch;color:var(--soft)}
+.stage{position:relative;width:100%;height:440px;perspective:2600px;perspective-origin:50% 40%;touch-action:pan-y;user-select:none;cursor:grab}
+.stage:active{cursor:grabbing}
+.scaler{position:absolute;left:50%;top:50%;width:400px;height:252px;transform:translate(-50%,-58%) scale(var(--s));transform-style:preserve-3d}
+.card3d{position:absolute;inset:0;border-radius:18px;overflow:hidden;transform-style:preserve-3d;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 30px 50px -28px rgba(20,33,15,.55)}
+.art{position:absolute;inset:0;display:flex}
+.st{position:relative;width:40px;height:100%;display:flex;overflow:hidden}
+.st>i{display:block;height:100%;background-size:400px 252px;flex:none}
+.st>.y{filter:saturate(1.3) brightness(1.1);box-shadow:inset -10px 0 14px -10px rgba(60,40,0,.45)}
+.st>.g{box-shadow:inset 10px 0 14px -10px rgba(255,255,255,.22)}
+.glare{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light}
+.rim{position:absolute;inset:0;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);pointer-events:none}
+.cardtxt{position:absolute;inset:0;padding:26px 30px;transform:translateZ(1px)}
+.cardtxt>.foot{position:absolute;left:30px;right:30px;bottom:24px;display:flex;gap:22px;align-items:flex-end}
+.av{transition:opacity .2s}
+.floor{position:absolute;left:50%;top:50%;width:600px;height:60px;border-radius:50%;
+  transform:translate(-50%,120px) scale(var(--s));background:radial-gradient(closest-side,rgba(20,33,15,.38),rgba(20,33,15,.12) 60%,rgba(20,33,15,0));filter:blur(6px);pointer-events:none}
+.face{position:relative;width:400px;height:252px;padding:26px 30px;background-size:cover;background-position:center;overflow:hidden}
+.face>.tint{position:absolute;inset:0}
+.face>*:not(.tint){position:relative}
+.face>.foot{position:absolute;left:30px;right:30px;bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;font-size:15px}
+.a{color:#231C05}
+.b{color:#EFF6E6}
+.row{display:flex;justify-content:space-between;align-items:flex-start}
+.mark{display:flex;align-items:baseline;gap:9px}
+.mark .w{font-size:28px;font-weight:700;letter-spacing:-.045em}
+.mark .m{font-size:14px;opacity:.78}
+.chip{width:50px;height:38px;border-radius:8px;margin-top:34px;background:linear-gradient(135deg,#F6EFD8,#BFB397 42%,#F0E6C8 68%,#A89C80);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.chiprow{display:flex;align-items:center;justify-content:space-between;margin-top:26px}
+.chiprow .chip{margin-top:0}
+.num{margin-top:20px;font-size:23px;letter-spacing:.06em;font-weight:500;font-variant-numeric:tabular-nums}
+.lbl{font-size:9px;letter-spacing:.08em;opacity:.7;margin-bottom:2px}
+.face>.foot{gap:22px;justify-content:flex-start}
+.net{margin-left:auto;font-size:20px;font-weight:700;font-style:italic;letter-spacing:-.02em}
+.av{text-align:right}.amt{font-size:24px;font-weight:500;letter-spacing:-.02em}
+.nm{letter-spacing:.08em;font-weight:500;font-size:14px}
+.bl{font-size:14px;opacity:.78}
+.bal{font-size:50px;font-weight:500;letter-spacing:-.035em;line-height:1.05;margin-top:2px;font-variant-numeric:tabular-nums}
+.bn{font-size:14px;opacity:.82;margin-top:12px;max-width:26ch}
+.ctrl{display:flex;align-items:center;gap:14px;width:min(420px,84vw);margin-top:8px;font-size:13px;color:var(--soft)}
+.ctrl input{flex:1;accent-color:#1F4D22}
+.ctrl label{white-space:nowrap}
+:focus-visible{outline:2px solid #1F4D22;outline-offset:3px}
+.note{position:absolute;bottom:22px;left:20px;right:20px;text-align:center;font-size:12px;color:var(--soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:760px){:root{--s:.72}.stage{height:360px}}
+@media (max-width:480px){:root{--s:.56}.stage{height:300px}.top{left:20px;right:20px;font-size:13px}}
+</style>
+</head>
+<body>
+<main class="room" id="room">
+  <div class="top"><div><b>Blinkit Money card</b><div class="why">Exploring how a card can feel like yours before you add money.</div></div><a href="index.html#play" style="color:inherit">Back to side quests</a></div>
+  <div class="stage" id="stage" role="img" aria-label="A Blinkit Money card whose folded background art shifts from saffron to green as it tilts, revealing the balance.">
+    <div class="floor" id="floor"></div>
+    <div class="scaler"><div class="card3d" id="card"></div></div>
+  </div>
+  <div class="ctrl">
+    <label for="turn">Turn the card</label>
+    <input id="turn" type="range" min="-60" max="60" step="1" value="-34">
+  </div>
+  <p class="sr" id="read" aria-live="polite" aria-atomic="true"></p>
+  <div class="note">Unofficial concept by Jeshmi H. Not made by or affiliated with Blinkit. Textures generated with Magnific.</div>
+</main>
+<script>
+const Y="img/bmc-yellow.webp",G="img/bmc-green.webp";
+const NFC=`<svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".75" aria-hidden="true"><path d="M8 7c2.5 3.5 2.5 8.5 0 12"/><path d="M12.5 4.5c3.8 5 3.8 12 0 17"/><path d="M17 2c5 6.5 5 15.5 0 22"/></svg>`;
+const card=document.getElementById('card');
+let art='';for(let k=0;k<10;k++)art+=`<div class="st"><i class="y" style="background-image:url(${Y});background-position:${-k*40}px 0"></i><i class="g" style="background-image:url(${G});background-position:${-k*40}px 0"></i></div>`;
+card.innerHTML=`<div class="art">${art}</div>
+<div class="glare" id="glare"></div>
+<div class="cardtxt" id="txt">
+ <div class="row"><div class="mark"><span class="w">blinkit</span><span class="m">money</span></div>${NFC}</div>
+ <div class="chiprow"><div class="chip"></div><div class="av" id="av"><div class="lbl">Available</div><div class="amt">₹2,480</div></div></div>
+ <div class="num">4417&nbsp;&nbsp;2026&nbsp;&nbsp;0801&nbsp;&nbsp;1127</div>
+ <div class="foot"><div><div class="lbl">Card holder</div><span class="nm">JESHMI H</span></div><div><div class="lbl">Valid thru</div><span class="nm">01/30</span></div><span class="net">debit</span></div>
+</div><div class="rim"></div>`;
+const ys=[...card.querySelectorAll('.st>.y')],gs=[...card.querySelectorAll('.st>.g')];
+const txt=document.getElementById('txt'),av=document.getElementById('av'),glare=document.getElementById('glare');
+let cur={y:-34,x:6},tgt={y:-34,x:6},lastInput=-1e9,dragging=null,said=null;
+const turn=document.getElementById('turn'),read=document.getElementById('read'),floor=document.getElementById('floor');
+const mix=(a,b,p)=>a.map((v,i)=>Math.round(v+(b[i]-v)*p));
+function render(){
+  const p=Math.min(1,Math.max(0,(cur.y+40)/80)),ps=p*p*(3-2*p);
+  card.style.transform=`rotateX(${cur.x.toFixed(2)}deg) rotateY(${(cur.y*0.4).toFixed(2)}deg)`;
+  const gw=(40*ps).toFixed(2),yw=(40-40*ps).toFixed(2);
+  ys.forEach(el=>el.style.width=yw+'px');gs.forEach(el=>el.style.width=gw+'px');
+  const q=Math.min(1,Math.max(0,(ps-.3)/.25));const c=mix([35,28,5],[246,250,240],q);txt.style.color=`rgb(${c})`;
+  txt.style.textShadow=ps>.15&&ps<.85?'0 1px 3px rgba(0,0,0,.45)':'none';
+  av.style.opacity=Math.max(0,(ps-.45)/.55).toFixed(2);
+  const gx=50+cur.y*0.9,gy=30-cur.x*3;
+  glare.style.background=`radial-gradient(60% 80% at ${gx}% ${gy}%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%)`;
+  floor.style.transform=`translate(calc(-50% + ${(-cur.y*0.6).toFixed(1)}px),calc(120px * var(--s))) scale(calc(var(--s) * .75),var(--s))`;
+  turn.value=Math.round(cur.y);
+  const t=ps<.2?'Saffron side':ps>.8?'Green side with your balance':'Changing between sides';
+  if(t!==said){read.textContent=t;said=t}
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(now){
+  if(!reduce&&!dragging&&now-lastInput>3500){tgt.y=42*Math.sin(now/2600);tgt.x=5+2*Math.sin(now/3700)}
+  const e=dragging?0.35:0.08;cur.y+=(tgt.y-cur.y)*e;cur.x+=(tgt.x-cur.x)*e;
+  render();requestAnimationFrame(loop);
+}
+const stage=document.getElementById('stage'),room=document.getElementById('room');
+room.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'&&!dragging)return;
+  const r=room.getBoundingClientRect();
+  if(dragging){tgt.y=Math.max(-60,Math.min(60,dragging.v+(e.clientX-dragging.x)*0.35))}
+  else{tgt.y=((e.clientX-r.left)/r.width-0.5)*110}
+  tgt.x=6-((e.clientY-r.top)/r.height-0.5)*14;lastInput=performance.now();
+});
+stage.addEventListener('pointerdown',e=>{dragging={x:e.clientX,v:cur.y};stage.setPointerCapture(e.pointerId);lastInput=performance.now()});
+['pointerup','pointercancel'].forEach(ev=>stage.addEventListener(ev,()=>{dragging=null;lastInput=performance.now()}));
+turn.addEventListener('input',()=>{tgt.y=+turn.value;cur.y=tgt.y;lastInput=performance.now()});
+render();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
