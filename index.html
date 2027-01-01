@@ -566,6 +566,14 @@ h1.dh-pov{font-size:clamp(40px,4.4vw,66px);letter-spacing:-.025em;line-height:1.
 .tags{column-gap:16px!important}.metx p:not(.lede){color:color-mix(in srgb,var(--ink) 74%,var(--bg))}
 #work .wk-txt::before,.sh::before,#play .sh::before,#about .sh::before,#path .sh::before{content:none!important}
 .rv,.sh.rv h2{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
+
+/* Von Restorff: the one shipped, live product breaks the pattern on purpose */
+.tags .liv{display:inline-flex;align-items:center;gap:7px;padding:3px 11px 3px 9px;border-radius:99px;background:color-mix(in srgb,currentColor 13%,transparent)}
+.tags .liv::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:livp 2.4s ease-out infinite}
+@keyframes livp{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 45%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
+#work .proof.go-live{background:var(--ink)!important;color:var(--bg)!important;padding:0 18px!important;min-height:40px!important;border-radius:99px!important;font-size:14px!important;font-weight:500!important;text-decoration:none!important;transition:transform .3s}
+#work .proof.go-live:hover{transform:translateY(-2px)!important;color:var(--bg)!important}
+@media (prefers-reduced-motion:reduce){.tags .liv::before{animation:none}}
 </style>
 
 <a class="skip" href="#work">Skip to work</a>
@@ -625,7 +633,7 @@ h1.dh-pov{font-size:clamp(40px,4.4vw,66px);letter-spacing:-.025em;line-height:1.
     <h3><a class="wk-a" href="rp.html">RetailPilot, a decision inbox for retail stock</a></h3>
     <p class="out">Managers at 10 marts told me one reorder takes them about 30 minutes across a spreadsheet, phone calls and the ERP. I turned every stock problem into a single card, designed to bring that down to <b>about 3</b>, then built it and put it in front of real people.</p>
     <dl class="ledger"><div><dt>The call</dt><dd>One card per stock problem, with the action on it, instead of a dashboard.</dd></div><div><dt>What failed first</dt><dd>An alert feed and a dashboard. In tests with managers, nothing came first, and today’s action sat below the fold.</dd></div></dl>
-    <span class="wk-acts"><span class="more" aria-hidden="true">Read the case study <span class="ar" aria-hidden="true">→</span></span><a class="proof" href="https://retailpilot-tau.vercel.app/demo" target="_blank" rel="noopener">Try the live product ↗</a></span>
+    <span class="wk-acts"><span class="more" aria-hidden="true">Read the case study <span class="ar" aria-hidden="true">→</span></span><a class="proof go-live" href="https://retailpilot-tau.vercel.app/demo" target="_blank" rel="noopener">Try the live product ↗</a></span>
     </span>
   </article>
 
