@@ -43,7 +43,9 @@ a{color:inherit}
 .foot{position:absolute;left:28px;right:28px;bottom:22px;display:flex;gap:24px;align-items:flex-end}
 .lbl{font-size:9px;letter-spacing:.08em;opacity:.75;margin-bottom:2px}
 .nm{font-size:14px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
-.net{margin-left:auto;font-size:20px;font-weight:700;font-style:italic}
+.net{margin-left:auto;font-size:20px;font-weight:700;font-style:italic;color:#D4102A}
+.mark small{color:#D4102A}
+.redline{position:absolute;left:0;right:0;bottom:0;height:6px;background:#D4102A}
 .floor{position:absolute;left:50%;top:50%;width:520px;height:54px;border-radius:50%;transform:translate(-50%,calc(150px * var(--s))) scale(var(--s));
   background:radial-gradient(closest-side,rgba(19,19,19,.34),rgba(19,19,19,0));filter:blur(8px);pointer-events:none}
 .pick{max-width:860px;margin:0 auto;padding:0 24px 56px;text-align:center}
@@ -69,7 +71,7 @@ a{color:inherit}
 </head>
 <body>
 <header class="top">
-  <div><h1>Diet Coke fan card</h1><p>A visual play with a semi-agamograph: tilt it and the art folds from one Diet Coke moment to another.</p></div>
+  <div><h1>Diet Coke fan card</h1><p>A visual play with a semi-agamograph in can silver: tilt it and the metal folds from brushed to ice cold.</p></div>
   <a href="index.html#play">Back to side quests</a>
 </header>
 
@@ -84,13 +86,13 @@ a{color:inherit}
       <div class="chip"></div>
       <div class="num">4417&nbsp;&nbsp;2026&nbsp;&nbsp;0801&nbsp;&nbsp;1127</div>
       <div class="foot"><div><div class="lbl">Card holder</div><span class="nm" id="nmOut">Jeshmi H</span></div><div><div class="lbl">Valid thru</div><span class="nm">01/30</span></div><span class="net">debit</span></div>
-    </div><div class="rim"></div>
+    </div><div class="redline"></div><div class="rim"></div>
   </div></div>
 </div>
 
 <section class="pick">
   <h2>Pick your fold</h2>
-  <p class="sub">Each design folds between two moments: the pour, the ice, the pop, the pull tab and the late-night can.</p>
+  <p class="sub">Three silver designs, each folding between two cold moments: brushed metal, frost, ice and the pull tab.</p>
   <div class="rack" id="rack"></div>
   <div class="name"><label for="nm">Name on card</label><input id="nm" type="text" value="Jeshmi H" maxlength="18" autocomplete="off"></div>
   <p class="sr" id="read" aria-live="polite" aria-atomic="true"></p>
@@ -98,15 +100,17 @@ a{color:inherit}
 <p class="note">Unofficial concept by Jeshmi H. Not made by or affiliated with The Coca-Cola Company. Artwork generated with Magnific.</p>
 
 <script>
-const IMG={fizz:'img/dc-fizz.webp',ice:'img/dc-ice.webp',pop:'img/dc-pop.webp',tab:'img/dc-tab.webp',night:'img/dc-night.webp'};
+const IMG={brushed:'img/dc-brushed.webp',frost:'img/dc-frost.webp',fizz:'img/dc-fizz.webp',ice:'img/dc-ice.webp',pop:'img/dc-pop.webp',tab:'img/dc-tab.webp',night:'img/dc-night.webp'};
 const SIDE={
+ brushed:{ink:[22,22,22],scrim:'linear-gradient(90deg,rgba(255,255,255,.25),rgba(255,255,255,0) 60%)'},
+ frost:{ink:[20,20,20],scrim:'linear-gradient(90deg,rgba(246,247,248,.7),rgba(246,247,248,.3) 60%,rgba(246,247,248,0) 85%)'},
  fizz:{ink:[255,244,241],scrim:'linear-gradient(90deg,rgba(60,0,6,.45),rgba(60,0,6,0) 60%),linear-gradient(0deg,rgba(40,0,4,.45),rgba(40,0,4,0) 45%)'},
  ice:{ink:[21,25,28],scrim:'linear-gradient(90deg,rgba(240,244,247,.82),rgba(240,244,247,.35) 60%,rgba(240,244,247,0) 80%)'},
  pop:{ink:[19,19,19],scrim:'linear-gradient(0deg,rgba(255,255,255,.88),rgba(255,255,255,.35) 38%,rgba(255,255,255,0) 60%),linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0) 30%)'},
  tab:{ink:[23,25,27],scrim:'linear-gradient(90deg,rgba(235,237,239,.6),rgba(235,237,239,0) 50%)'},
  night:{ink:[244,244,244],scrim:'linear-gradient(0deg,rgba(0,0,0,.35),rgba(0,0,0,0) 50%)'}
 };
-const PAIRS=[{a:'fizz',b:'night',name:'Pour to midnight'},{a:'ice',b:'tab',name:'Ice to pull tab'},{a:'pop',b:'fizz',name:'Pop to pour'}];
+const PAIRS=[{a:'brushed',b:'frost',name:'Brushed to frost'},{a:'ice',b:'tab',name:'Ice to pull tab'},{a:'frost',b:'ice',name:'Frost to ice'}];
 const artEl=document.getElementById('art'),scrim=document.getElementById('scrim'),scrim2=document.getElementById('scrim2'),txt=document.getElementById('txt');
 const rack=document.getElementById('rack'),read=document.getElementById('read');
 let s='';for(let k=0;k<10;k++)s+=`<div class="st"><i class="a" style="background-position:${-k*42}px 0"></i><i class="b" style="background-position:${-k*42}px 0"></i></div>`;
