@@ -63,7 +63,7 @@ a{color:inherit}
 .nav a.l:hover{color:var(--ink)}
 .nav a.cta{color:var(--bg);background:var(--ink);padding:7px 14px;border-radius:99px;font-weight:500}
 .nav a.cta:hover{color:var(--bg);opacity:.84}
-@media (max-width:640px){.nav li:nth-child(2),.nav li:nth-child(3){display:none}}
+@media (max-width:640px){.nav li:nth-child(2),.nav li:nth-child(3),.nav li:nth-child(4){display:none}}
 
 /* ── hero: the name, then three lines, the way a good index page opens ── */
 .hero{padding:clamp(52px,11vh,120px) var(--gut) 0}
@@ -335,11 +335,13 @@ canvas.bugs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 #about .port img{border-radius:22px}
 
 /* ════ premium layer: one edge, a stacking deck of work, colour rhythm, quiet motion ════ */
-#play.wrap,#about.wrap,#path.wrap,.end.wrap{max-width:none}
+#play.wrap,#about.wrap,#path.wrap,.end.wrap, quiet motion ════ */
+#playground.wrap{max-width:none}
 body{counter-reset:sec}
-#work .sh,#play .sh,#about .sh,#path .sh{counter-increment:sec;flex-wrap:wrap;border-bottom:1px solid var(--hair);padding-bottom:var(--s3)}
-#work .sh::before,#play .sh::before,#about .sh::before,#path .sh::before{content:"0" counter(sec);flex-basis:100%;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--faint);margin-bottom:10px}
-#play .sh h2,#about .sh h2,#path .sh h2{font-size:clamp(34px,4.4vw,60px);letter-spacing:-.045em;line-height:1}
+#work .sh,#play .sh,#about .sh,#path .sh,#playground .sh{counter-increment:sec;flex-wrap:wrap;border-bottom:1px solid var(--hair);padding-bottom:var(--s3)}
+#work .sh::before,#play .sh::before,#about .sh::before,#path .sh::before,#playground .sh::before{content:"0" counter(sec);flex-basis:100%;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--faint);margin-bottom:10px}
+#play .sh h2,#about .sh h2,#path .sh h2,
+#playground .sh h2{font-size:clamp(34px,4.4vw,60px);letter-spacing:-.045em;line-height:1}
 @media (prefers-reduced-motion:no-preference){
   .sh.rv h2{clip-path:inset(0 0 100% 0);transform:translateY(28%);transition:clip-path 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
   .sh.rv.in h2{clip-path:inset(-10% 0 -20% 0);transform:none}
@@ -369,10 +371,14 @@ body{counter-reset:sec}
 #work .wk.stk{position:sticky;top:calc(78px + var(--i,0) * 16px)}
 
 /* experiments on a soft band, inset like the hero frame */
-#play{margin:var(--s8) 14px 0;padding:var(--s7) calc(var(--gut) - 14px) var(--s7);border-radius:32px;background:color-mix(in srgb,#3fa35a 7%,var(--bg))}
-#play .qd .im{border-radius:18px}
-#play .qd{transition:transform .5s cubic-bezier(.16,1,.3,1)}
-#play .qd:hover{transform:translateY(-6px)}
+#play, inset like the hero frame */
+#playground{margin:var(--s6) 14px 0;padding:var(--s7) calc(var(--gut) - 14px) var(--s7);border-radius:32px;background:color-mix(in srgb,#3fa35a 7%,var(--bg))}
+#play .qd .im,
+#playground .qd .im{border-radius:18px}
+#play .qd,
+#playground .qd{transition:transform .5s cubic-bezier(.16,1,.3,1)}
+#play .qd:hover,
+#playground .qd:hover{transform:translateY(-6px)}
 
 /* about and path share the same rhythm */
 #about,#path{padding-top:var(--s8)}
@@ -386,7 +392,7 @@ body{counter-reset:sec}
 @keyframes blink{50%{opacity:.3}}
 .close{margin:0 14px;border-radius:0 0 32px 32px;overflow:hidden;margin-bottom:14px}
 .close::before{background:linear-gradient(#0E110D,rgba(14,17,13,.25) 45%,transparent 70%)!important}
-@media (max-width:899px){#work .wk{border-radius:24px}#play,.end,.close{margin-left:8px;margin-right:8px}#play,.end{padding-left:calc(var(--gut) - 8px);padding-right:calc(var(--gut) - 8px)}}
+@media (max-width:899px){#work .wk{border-radius:24px}#play,.end,.close,#playground{margin-left:8px;margin-right:8px}#play,.end,#playground{padding-left:calc(var(--gut) - 8px);padding-right:calc(var(--gut) - 8px)}}
 
 /* ── calm pass: one edge for the bar and the page, a quieter left side, one control on the photo ── */
 .nav .in{max-width:none;padding-left:var(--gut);padding-right:var(--gut)}
@@ -528,9 +534,12 @@ h1.dh-pov{font-size:clamp(34px,3.6vw,54px);line-height:1.06;letter-spacing:-.04e
 #work .wk .media,#work .wk:not(.wk-nda) .media{border-radius:12px}
 #work .wk .media.nda-cover{background:color-mix(in srgb,var(--ink) 3%,var(--bg))!important;border:0!important;border-radius:12px}
 #work .wk:nth-of-type(2) .tags .liv{color:var(--grn)}
-#play,.end,.close{margin-left:0!important;margin-right:0!important;border-radius:0!important}
-#play{background:none!important;margin-top:0!important;padding:var(--s8) var(--gut) 0!important}
-#play .qd .im{border-radius:10px}
+#play,.end,.close,
+#playground{margin-left:0!important;margin-right:0!important;border-radius:0!important}
+#play,
+#playground{background:none!important;margin-top:0!important;padding:var(--s8) var(--gut) 0!important}
+#play .qd .im,
+#playground .qd .im{border-radius:10px}
 .jr-s,.jr-now{background:none!important;border:0!important;border-radius:0!important;padding:0 clamp(8px,1.6vw,24px) 0 0!important;min-height:0!important;color:inherit}
 .jr-now .jr-k,.jr-now .jr-d{color:var(--faint)}.jr-now p{color:var(--mid)}
 .jr-s::before{left:0!important}
@@ -553,9 +562,9 @@ h1.dh-pov{font-size:clamp(34px,3.6vw,54px);line-height:1.06;letter-spacing:-.04e
 
 /* editorial type: a soft serif for headings, the clean sans for everything else */
 :root{--serif:"Newsreader",Georgia,"Times New Roman",serif}
-h1.dh-pov,#work .sh h2,#play .sh h2,#about .sh h2,#path .sh h2,#work .wk h3,.lede,.end h2,.jr-y,.close-in p{font-family:var(--serif);font-weight:400;font-optical-sizing:auto}
+h1.dh-pov,#work .sh h2,#play .sh h2,#about .sh h2,#path .sh h2,#work .wk h3,.lede,.end h2,.jr-y,.close-in p,#playground .sh h2{font-family:var(--serif);font-weight:400;font-optical-sizing:auto}
 h1.dh-pov{font-size:clamp(40px,4.4vw,66px);letter-spacing:-.025em;line-height:1.04}
-#work .sh h2,#play .sh h2,#about .sh h2,#path .sh h2{letter-spacing:-.025em}
+#work .sh h2,#play .sh h2,#about .sh h2,#path .sh h2,#playground .sh h2{letter-spacing:-.025em}
 #work .wk h3{letter-spacing:-.02em;line-height:1.08}
 .lede{letter-spacing:-.015em}
 .end h2{letter-spacing:-.025em}
@@ -564,7 +573,7 @@ h1.dh-pov{font-size:clamp(40px,4.4vw,66px);letter-spacing:-.025em;line-height:1.
 /* plain pass: no decorative numbering, no scroll fades, no mono on ordinary text */
 .jr-b,.jr-d,.intro .these{font-family:inherit!important;letter-spacing:0!important;font-size:13px!important}
 .tags{column-gap:16px!important}.metx p:not(.lede){color:color-mix(in srgb,var(--ink) 74%,var(--bg))}
-#work .wk-txt::before,.sh::before,#play .sh::before,#about .sh::before,#path .sh::before{content:none!important}
+#work .wk-txt::before,.sh::before,#play .sh::before,#about .sh::before,#path .sh::before,#playground .sh::before{content:none!important}
 .rv,.sh.rv h2{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
 </style>
 
@@ -575,6 +584,7 @@ h1.dh-pov{font-size:clamp(40px,4.4vw,66px);letter-spacing:-.025em;line-height:1.
     <ul>
       <li><a class="l" href="#work">Work</a></li>
       <li><a class="l" href="#play">Side quests</a></li>
+      <li><a class="l" href="#playground">Playground</a></li>
       <li><a class="l" href="#about">About</a></li>
       <li><a class="l cta" href="mailto:design.jeshmi@gmail.com?subject=Hello%20Jeshmi">Contact</a></li>
     </ul>
@@ -688,6 +698,12 @@ h1.dh-pov{font-size:clamp(40px,4.4vw,66px);letter-spacing:-.025em;line-height:1.
       <span class="lbl">Fintech, trust · PayPal concept</span>
       <h3 class="qt">What if PayPal told you who you paid before you disputed it?</h3>
       <p>Receipt evidence first, so forgotten renewals stop becoming disputes.</p></a>
+  </div>
+</section>
+
+<section id="playground" class="wrap">
+  <div class="sh rv"><h2>Playground</h2><span class="lbl">Visual play with semi-agamograph cards</span></div>
+  <div class="sq">
     <a class="qd rv" href="blinkit-card.html"><span class="im"><img src="img/sq-bmc-800.webp" srcset="img/sq-bmc-800.webp 800w, img/sq-bmc.webp 1600w" sizes="(max-width:880px) 92vw, 31vw" alt="A Blinkit Money card whose folded stripes turn from saffron to green" loading="lazy" width="1600" height="1100"></span>
       <span class="lbl">Visual play · Unofficial Blinkit concept</span>
       <h3 class="qt">Playing with a semi-agamograph on a Blinkit Money card</h3>
