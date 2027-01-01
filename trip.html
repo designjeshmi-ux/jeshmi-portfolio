@@ -54,7 +54,7 @@
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .trio .phone{margin-bottom:18px}
 .trio h3{font-size:20px;font-weight:750;letter-spacing:-.02em}
-.trio .t{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tint-ink);margin-bottom:6px;display:block}
+.trio .t{font-size:13px;font-weight:800;text-transform:none;color:var(--tint-ink);margin-bottom:6px;display:block}
 .trio ul{margin-top:10px;padding-left:18px;color:var(--muted);font-size:15px;display:grid;gap:4px}
 .rej2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .rej2 .ph{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:start}
@@ -74,9 +74,9 @@
 @keyframes vt-in{from{opacity:0;transform:translateY(16px)}}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 </style></head>
-<body><header class="top"><div class="wrap"><a href="./#work" aria-label="Back to Jeshmi's portfolio">← Jeshmi</a><span class="crumb">Case file 02 · <b>Trip Confidence</b></span><a href="toing.html">Next: Toing →</a></div><i class="progress" aria-hidden="true"></i></header><main class="k">
+<body><header class="top"><div class="wrap"><a href="./#work" aria-label="Back to Jeshmi's portfolio">← Jeshmi</a><span class="crumb"><b>Trip Confidence</b></span><a href="toing.html">Next: Toing →</a></div><i class="progress" aria-hidden="true"></i></header><main class="k">
 <section class="k-hero"><div class="w">
-  <p class="eye rv"><b>Case file 02</b> · AI products · Mobile · Concept</p>
+  <p class="eye rv">AI products, Mobile, Concept</p>
   <h1 class="rv" style="--d:1">Trip Confidence</h1>
   <p class="lede rv" style="--d:2">Answering the question every EV rider actually asks: will I make it?</p>
   <dl class="k-meta rv" style="--d:3">
@@ -101,7 +101,6 @@
 </div></section>
 
 <section id="problem"><div class="c">
-  <p class="eye rv"><b>01</b> Problem</p>
   <h2 class="rv">One number, asked to decide a whole trip.</h2>
   <p class="rv">The battery percentage was never built to answer a question about a trip.</p>
   <div class="k-stats rv"><div><b>1</b><span>number to decide a trip (P1)</span></div><div><b>5</b><span>factors it ignores (P2)</span></div><div><b>0</b><span>reasons when it changes (P3)</span></div></div>
@@ -111,8 +110,7 @@
 </div></section>
 
 <section id="research"><div class="w">
-  <div style="max-width:var(--col)"><p class="eye rv"><b>02</b> Who it’s for</p>
-  <h2 class="rv">Four riders, one question: will I make it?</h2>
+  <div style="max-width:var(--col)"><h2 class="rv">Four riders, one question: will I make it?</h2>
   <p class="rv" style="margin-top:14px">Built from app reviews and rider forums. Each worries about range for a different reason.</p></div>
   <div class="k-ppl"><div class="rv" style="--d:0"><img src="img/cs/p-commuter.webp" alt="" width="368" height="368" loading="lazy"><h3>Daily Commuter</h3><p class="q">“Will the battery last after office hours?”</p><p class="g">→ A round-trip check before leaving home</p></div><div class="rv" style="--d:1"><img src="img/cs/p-explorer.webp" alt="" width="368" height="368" loading="lazy"><h3>Weekend Explorer</h3><p class="q">“I don’t know where to charge on this route.”</p><p class="g">→ One stop on the route, with a backup</p></div><div class="rv" style="--d:2"><img src="img/cs/p-newowner.webp" alt="" width="368" height="368" loading="lazy"><h3>New EV Owner</h3><p class="q">“Why does my range keep changing?”</p><p class="g">→ A verdict in plain words, with the reason</p></div><div class="rv" style="--d:3"><img src="img/cs/p-longrider.webp" alt="" width="368" height="368" loading="lazy"><h3>Long-Distance Rider</h3><p class="q">“Get me there with as few stops as possible.”</p><p class="g">→ Eco mode first, and live re-planning</p></div></div>
 </div>
@@ -120,7 +118,6 @@
 </section>
 
 <section id="insight"><div class="c">
-  <p class="eye rv"><b>03</b> Key insight</p>
   <h2 class="rv">Riders don’t need more data. They need a verdict they can verify.</h2>
   <p class="rv">Every screen answers “will I make it?” first, and shows why second.</p>
 </div>
@@ -132,7 +129,6 @@
 </section>
 
 <section id="iterations"><div class="c">
-  <p class="eye rv"><b>04</b> Iterations</p>
   <h2 class="rv">My first version still answered with data.</h2>
   <p class="rv">A map-first screen with one layout for every trip. The verdict sat under three equal numbers.</p>
 </div>
@@ -145,7 +141,6 @@
 </section>
 
 <section id="solution"><div class="c">
-  <p class="eye rv"><b>05</b> The product</p>
   <h2 class="rv">Same question. Three different answers.</h2>
   <p class="rv">The rider searches the way they already do. What comes back depends on the trip.</p>
   <ol class="k-flow rv"><li><i>1</i>Search</li><li><i>2</i>Verdict</li><li><i>3</i>One stop</li><li><i>4</i>Round trip</li><li><i>5</i>On the road</li><li><i>6</i>On the scooter</li></ol>
@@ -176,7 +171,6 @@
 </section>
 
 <section id="impact"><div class="c">
-  <p class="eye rv"><b>06</b> Impact</p>
   <h2 class="rv">What it means for Ola, and how I’d measure it.</h2>
   <p class="rv">Range anxiety stops people buying EVs. A rider who trusts the scooter rides more and uses Ola’s chargers on purpose.</p>
   <table class="k-table rv"><thead><tr><th>Hypothesis</th><th>What I’d measure</th></tr></thead><tbody>
@@ -189,8 +183,7 @@
 </div></section>
 
 <section id="reflection"><div class="w">
-  <div style="max-width:var(--col)"><p class="eye rv"><b>07</b> Reflection</p>
-  <h2 class="rv">What I’d keep from this one.</h2></div>
+  <div style="max-width:var(--col)"><h2 class="rv">What I’d keep from this one.</h2></div>
   <div class="k-refl">
     <div class="rv"><h3>When the answer is yes, stay quiet</h3><p>A comfortable trip is one line and a button.</p></div>
     <div class="rv" style="--d:1"><h3>Trust comes from the working</h3><p>A doubted number became believable once riders saw where it came from.</p></div>
@@ -205,7 +198,7 @@
 </section>
 </main>
 <div class="wrap"><section class="cta-end rv" aria-label="Get in touch"><div><h2>Want the walkthrough?</h2><p>I’ll show how the verdict is worked out, and the map-first version I threw away.</p></div><div class="acts"><a class="p" href="mailto:design.jeshmi@gmail.com?subject=Trip%20Confidence">Say hello</a><a class="s" href="Jeshmi_Hamitkhani_Resume.pdf">Download resume</a></div></section></div>
-<div class="wrap"><a class="next rv" href="toing.html" style="--ntint:#FCE7D6"><span class="lab">Next case file · 03 · Consumer, fintech</span><h2>Toing</h2><p>Group food orders that decide, order and split the bill in one place, without the group chat.</p><span class="go" aria-hidden="true">→</span></a></div>
+<div class="wrap"><a class="next rv" href="toing.html" style="--ntint:#FCE7D6"><span class="lab">Next case study</span><h2>Toing</h2><p>Group food orders that decide, order and split the bill in one place, without the group chat.</p><span class="go" aria-hidden="true">→</span></a></div>
 <div class="wrap"><div class="foot"><span>© 2026 Jeshmi Hamitkhani · design.jeshmi@gmail.com</span><span>Designed and built by me</span></div></div>
 <script src="cs.js"></script><script>
 (() => {
