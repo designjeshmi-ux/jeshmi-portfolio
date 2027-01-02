@@ -1,5 +1,5 @@
 <svg width="856" height="540" viewBox="0 0 856 540" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g filter="url(#filter0_n_3124_478)">
+<g id="card">
 <g clip-path="url(#clip0_3124_478)">
 <mask id="mask0_3124_478" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="856" height="540">
 <path d="M820 0H36C16.1177 0 0 16.1177 0 36V504C0 523.882 16.1177 540 36 540H820C839.882 540 856 523.882 856 504V36C856 16.1177 839.882 0 820 0Z" fill="white"/>
@@ -28,7 +28,16 @@
 <rect x="16" y="16" width="249" height="145" fill="url(#pattern1_3124_478)"/>
 </g>
 </g>
-<defs>
+<g id="grain-overlay" mask="url(#grain-mask)"><rect width="856" height="540" fill="#000000" filter="url(#grain)"/></g>
+
+<defs><filter id="grain" x="0" y="0" width="856" height="540" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="3.3333332538604736 3.3333332538604736" stitchTiles="stitch" numOctaves="3" result="noise" seed="314"/>
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise"/>
+<feComponentTransfer in="alphaNoise" result="specks"><feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/></feComponentTransfer>
+<feFlood flood-color="#000000" flood-opacity="0.25" result="ink"/>
+<feComposite operator="in" in="ink" in2="specks"/>
+</filter>
+<mask id="grain-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="856" height="540"><path d="M820 0H36C16.1177 0 0 16.1177 0 36V504C0 523.882 16.1177 540 36 540H820C839.882 540 856 523.882 856 504V36C856 16.1177 839.882 0 820 0Z" fill="#FFFFFF"/><path d="M856 240C555 464 240 524 0 476V540H856V240Z" fill="#262626"/></mask>
 <filter id="filter0_n_3124_478" x="0" y="0" width="856" height="540" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
@@ -57,7 +66,7 @@
 <feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
 </feComponentTransfer>
 <feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
-<feFlood flood-color="rgba(0, 0, 0, 0.25)" result="color1Flood" />
+<feFlood flood-color="rgba(0, 0, 0, 0.07)" result="color1Flood" />
 <feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
 <feMerge result="effect1_noise_3124_478">
 <feMergeNode in="shape" />
