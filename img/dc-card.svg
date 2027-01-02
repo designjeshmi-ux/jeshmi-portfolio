@@ -8,7 +8,9 @@
 <rect width="856" height="540" fill="url(#pattern0_3124_478)"/>
 <path d="M856 0H0V540H856V0Z" fill="url(#paint0_linear_3124_478)"/>
 <path d="M856 0H0V540H856V0Z" fill="url(#paint1_radial_3124_478)"/>
+<g filter="url(#filter1_n_3124_478)">
 <path d="M856 240C555 464 240 524 0 476V540H856V240Z" fill="url(#paint2_linear_3124_478)"/>
+</g>
 </g>
 <g opacity="0.8">
 <path d="M773 54C778 61 778 71 773 78" stroke-width="3.6" stroke-linecap="round" stroke="#161616"/>
@@ -46,6 +48,22 @@
 <pattern id="pattern0_3124_478" patternContentUnits="objectBoundingBox" width="1" height="1">
 <use xlink:href="#image0_3124_478" transform="scale(0.000976562 0.00154799)"/>
 </pattern>
+<filter id="filter1_n_3124_478" x="0" y="240" width="856" height="300" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="2 2" stitchTiles="stitch" numOctaves="3" result="noise" seed="6571" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(0, 0, 0, 0.25)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_3124_478">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
 <pattern id="pattern1_3124_478" patternContentUnits="objectBoundingBox" width="1" height="1">
 <use xlink:href="#image1_3124_478" transform="matrix(0.00175703 0 0 0.00302472 -0.140562 -0.690476)"/>
 </pattern>
